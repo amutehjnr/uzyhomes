@@ -40,9 +40,12 @@ const logger = require('./config/logger');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+const path = require('path');
+
+const ROOT_DIR = process.cwd();
 
 app.set('view engine', 'ejs');
-app.set('views', path.join(__dirname, 'views'));
+app.set('views', path.join(ROOT_DIR, 'views'));
 
 connectDB();
 
@@ -99,8 +102,8 @@ app.use('/webhook', webhookRoutes);
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use(mongoSanitize());
-app.use(express.static(path.join(__dirname, 'public')));
-app.use('/uploads', express.static(path.join(__dirname, 'public/uploads')));
+app.use(express.static(path.join(ROOT_DIR, 'public')));
+app.use('/uploads', express.static(path.join(ROOT_DIR, 'public/uploads')));
 
 app.use(authenticateToken);
 
