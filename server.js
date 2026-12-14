@@ -94,7 +94,6 @@ app.use(session({
 }));
 
 app.use(cors({ origin: true, credentials: true }));
-app.use(compression());
 app.use(morgan('combined', { stream: { write: (message) => logger.info(message.trim()) } }));
 app.use(flash());
 
