@@ -1,4 +1,3 @@
-"use strict";
 const templates = Object.create(null);
 
 templates["404"] = require("./404");

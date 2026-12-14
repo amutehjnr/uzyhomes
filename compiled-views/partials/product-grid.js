@@ -1,5 +1,6 @@
 module.exports = function anonymous(locals, escapeFn, include, rethrow
 ) {
+"use strict";
 escapeFn = escapeFn || function (markup) {
     return markup == undefined
         ? ''
@@ -20,7 +21,47 @@ function encode_char(c) {
 ;
   var __output = "";
   function __append(s) { if (s !== undefined && s !== null) __output += s }
-  with (locals || {}) {
+  var __locals = (locals || {}),
+user = __locals.user,
+  isLoggedIn = __locals.isLoggedIn,
+  session = __locals.session,
+  query = __locals.query,
+  messages = __locals.messages,
+  error = __locals.error,
+  success = __locals.success,
+  title = __locals.title,
+  body = __locals.body,
+  total = __locals.total,
+  page = __locals.page,
+  pages = __locals.pages,
+  products = __locals.products,
+  product = __locals.product,
+  results = __locals.results,
+  categories = __locals.categories,
+  category = __locals.category,
+  cart = __locals.cart,
+  wishlist = __locals.wishlist,
+  orders = __locals.orders,
+  order = __locals.order,
+  orderId = __locals.orderId,
+  order_id = __locals.order_id,
+  payment_status = __locals.payment_status,
+  payments = __locals.payments,
+  payment = __locals.payment,
+  transactionId = __locals.transactionId,
+  transactions = __locals.transactions,
+  contacts = __locals.contacts,
+  contact = __locals.contact,
+  posts = __locals.posts,
+  post = __locals.post,
+  subscribers = __locals.subscribers,
+  users = __locals.users,
+  settings = __locals.settings,
+  coupons = __locals.coupons,
+  stats = __locals.stats,
+  admin = __locals.admin,
+  filename = __locals.filename,
+  path = __locals.path;
     ; __append("<!-- views/partials/product-grid.ejs -->\r\n")
     ;  products.forEach(product => { 
     ; __append("\r\n    <div class=\"col-md-6 col-lg-4 product-item\">\r\n        <div class=\"product-card\">\r\n            <div class=\"product-image\">\r\n                <img src=\"")
@@ -55,7 +96,6 @@ function encode_char(c) {
     ; __append(escapeFn( product._id ))
     ; __append("\">\r\n                        <i class=\"fas fa-plus me-2\"></i>Add to Cart\r\n                    </button>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n")
     ;  }) 
-  }
   return __output;
 
 };

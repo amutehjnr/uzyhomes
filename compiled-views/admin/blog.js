@@ -1,5 +1,6 @@
 module.exports = function anonymous(locals, escapeFn, include, rethrow
 ) {
+"use strict";
 escapeFn = escapeFn || function (markup) {
     return markup == undefined
         ? ''
@@ -20,7 +21,47 @@ function encode_char(c) {
 ;
   var __output = "";
   function __append(s) { if (s !== undefined && s !== null) __output += s }
-  with (locals || {}) {
+  var __locals = (locals || {}),
+user = __locals.user,
+  isLoggedIn = __locals.isLoggedIn,
+  session = __locals.session,
+  query = __locals.query,
+  messages = __locals.messages,
+  error = __locals.error,
+  success = __locals.success,
+  title = __locals.title,
+  body = __locals.body,
+  total = __locals.total,
+  page = __locals.page,
+  pages = __locals.pages,
+  products = __locals.products,
+  product = __locals.product,
+  results = __locals.results,
+  categories = __locals.categories,
+  category = __locals.category,
+  cart = __locals.cart,
+  wishlist = __locals.wishlist,
+  orders = __locals.orders,
+  order = __locals.order,
+  orderId = __locals.orderId,
+  order_id = __locals.order_id,
+  payment_status = __locals.payment_status,
+  payments = __locals.payments,
+  payment = __locals.payment,
+  transactionId = __locals.transactionId,
+  transactions = __locals.transactions,
+  contacts = __locals.contacts,
+  contact = __locals.contact,
+  posts = __locals.posts,
+  post = __locals.post,
+  subscribers = __locals.subscribers,
+  users = __locals.users,
+  settings = __locals.settings,
+  coupons = __locals.coupons,
+  stats = __locals.stats,
+  admin = __locals.admin,
+  filename = __locals.filename,
+  path = __locals.path;
     ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <title>")
     ; __append(escapeFn( title ))
     ; __append(" — UZYHOMES Admin</title>\r\n    \r\n    <!-- Bootstrap 5 -->\r\n    <link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css\" rel=\"stylesheet\">\r\n    \r\n    <!-- Font Awesome -->\r\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css\">\r\n    \r\n    <!-- Custom Admin CSS -->\r\n    <link rel=\"stylesheet\" href=\"/css/admin.css\">\r\n    \r\n    <style>\r\n        .blog-table {\r\n            background: white;\r\n            border-radius: 8px;\r\n            overflow: hidden;\r\n            box-shadow: 0 2px 10px rgba(0,0,0,0.05);\r\n        }\r\n        \r\n        .blog-table th {\r\n            background: #f8f9fa;\r\n            font-weight: 600;\r\n            font-size: 0.85rem;\r\n            text-transform: uppercase;\r\n            letter-spacing: 0.5px;\r\n            color: #2D2D2D;\r\n            border-bottom: 2px solid #E8E4DD;\r\n            padding: 1rem;\r\n        }\r\n        \r\n        .blog-table td {\r\n            padding: 1rem;\r\n            vertical-align: middle;\r\n            border-bottom: 1px solid #E8E4DD;\r\n            color: #777777;\r\n        }\r\n        \r\n        .blog-table tr:hover {\r\n            background: #FAF9F7;\r\n        }\r\n        \r\n        .post-thumb {\r\n            width: 60px;\r\n            height: 60px;\r\n            object-fit: cover;\r\n            border-radius: 4px;\r\n        }\r\n        \r\n        .post-info {\r\n            display: flex;\r\n            flex-direction: column;\r\n        }\r\n        \r\n        .post-title a {\r\n            color: #2D2D2D;\r\n            text-decoration: none;\r\n            font-weight: 500;\r\n        }\r\n        \r\n        .post-title a:hover {\r\n            color: #A68A6F;\r\n        }\r\n        \r\n        .post-slug {\r\n            font-size: 0.8rem;\r\n            color: #999;\r\n        }\r\n        \r\n        .badge-success {\r\n            background: #d4edda;\r\n            color: #155724;\r\n            padding: 0.3rem 0.8rem;\r\n            border-radius: 20px;\r\n            font-size: 0.75rem;\r\n            font-weight: 500;\r\n        }\r\n        \r\n        .badge-secondary {\r\n            background: #e9ecef;\r\n            color: #6c757d;\r\n            padding: 0.3rem 0.8rem;\r\n            border-radius: 20px;\r\n            font-size: 0.75rem;\r\n            font-weight: 500;\r\n        }\r\n        \r\n        .featured-star {\r\n            cursor: pointer;\r\n            font-size: 1.2rem;\r\n            color: #ffc107;\r\n        }\r\n        \r\n        .action-buttons {\r\n            display: flex;\r\n            gap: 0.5rem;\r\n        }\r\n        \r\n        .btn-ghost {\r\n            background: transparent;\r\n            border: 1px solid #E8E4DD;\r\n            color: #777;\r\n            padding: 0.25rem 0.5rem;\r\n            border-radius: 4px;\r\n            transition: all 0.3s ease;\r\n        }\r\n        \r\n        .btn-ghost:hover {\r\n            background: #2D2D2D;\r\n            color: white;\r\n            border-color: #2D2D2D;\r\n        }\r\n        \r\n        .bulk-actions {\r\n            background: white;\r\n            padding: 1rem;\r\n            border-radius: 8px;\r\n            margin-bottom: 1rem;\r\n            display: none;\r\n            align-items: center;\r\n            gap: 1rem;\r\n            border: 1px solid #A68A6F;\r\n        }\r\n        \r\n        .bulk-actions.show {\r\n            display: flex;\r\n        }\r\n        \r\n        .stat-card {\r\n            background: white;\r\n            border-radius: 8px;\r\n            padding: 1.5rem;\r\n            box-shadow: 0 2px 10px rgba(0,0,0,0.05);\r\n            border: 1px solid #E8E4DD;\r\n        }\r\n        \r\n        .stat-number {\r\n            font-size: 2rem;\r\n            font-weight: 600;\r\n            color: #A68A6F;\r\n        }\r\n        \r\n        .stat-label {\r\n            color: #777;\r\n            font-size: 0.9rem;\r\n            text-transform: uppercase;\r\n            letter-spacing: 0.5px;\r\n        }\r\n        \r\n        .filter-section {\r\n            background: white;\r\n            padding: 1.5rem;\r\n            border-radius: 8px;\r\n            margin-bottom: 2rem;\r\n            box-shadow: 0 2px 10px rgba(0,0,0,0.05);\r\n        }\r\n        \r\n        .pagination {\r\n            display: flex;\r\n            justify-content: center;\r\n            gap: 0.5rem;\r\n            margin-top: 2rem;\r\n        }\r\n        \r\n        .page-btn {\r\n            width: 40px;\r\n            height: 40px;\r\n            display: flex;\r\n            align-items: center;\r\n            justify-content: center;\r\n            border: 1px solid #E8E4DD;\r\n            background: white;\r\n            color: #777;\r\n            transition: all 0.3s ease;\r\n        }\r\n        \r\n        .page-btn:hover {\r\n            background: #2D2D2D;\r\n            color: white;\r\n            border-color: #2D2D2D;\r\n        }\r\n        \r\n        .page-btn.active {\r\n            background: #A68A6F;\r\n            color: white;\r\n            border-color: #A68A6F;\r\n        }\r\n    </style>\r\n</head>\r\n<body class=\"admin-panel\" data-page=\"blog\">\r\n    ")
@@ -126,7 +167,6 @@ function encode_char(c) {
     ; __append("\r\n                    </div>\r\n                ")
     ;  } 
     ; __append("\r\n            </div>\r\n        </main>\r\n    </div>\r\n    \r\n    <!-- Delete Confirmation Modal -->\r\n    <div class=\"modal-overlay\" id=\"deleteModal\">\r\n        <div class=\"modal-container\" style=\"max-width: 400px;\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title\" id=\"deleteModalTitle\">Delete Blog Post</h5>\r\n                <button class=\"modal-close\" onclick=\"Modal.close('deleteModal')\">\r\n                    <i class=\"fas fa-times\"></i>\r\n                </button>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <p>Are you sure you want to delete <strong id=\"deleteTargetName\"></strong>? This action cannot be undone.</p>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button class=\"btn btn-outline-secondary\" onclick=\"Modal.close('deleteModal')\">Cancel</button>\r\n                <button class=\"btn btn-danger\" onclick=\"confirmDeleteAction()\">Delete</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n    \r\n    <!-- Scripts -->\r\n    <script src=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js\"></script>\r\n    <script src=\"/js/admin.js\"></script>\r\n</body>\r\n</html>")
-  }
   return __output;
 
 };

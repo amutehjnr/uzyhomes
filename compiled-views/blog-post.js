@@ -1,5 +1,6 @@
 module.exports = function anonymous(locals, escapeFn, include, rethrow
 ) {
+"use strict";
 escapeFn = escapeFn || function (markup) {
     return markup == undefined
         ? ''
@@ -20,7 +21,47 @@ function encode_char(c) {
 ;
   var __output = "";
   function __append(s) { if (s !== undefined && s !== null) __output += s }
-  with (locals || {}) {
+  var __locals = (locals || {}),
+user = __locals.user,
+  isLoggedIn = __locals.isLoggedIn,
+  session = __locals.session,
+  query = __locals.query,
+  messages = __locals.messages,
+  error = __locals.error,
+  success = __locals.success,
+  title = __locals.title,
+  body = __locals.body,
+  total = __locals.total,
+  page = __locals.page,
+  pages = __locals.pages,
+  products = __locals.products,
+  product = __locals.product,
+  results = __locals.results,
+  categories = __locals.categories,
+  category = __locals.category,
+  cart = __locals.cart,
+  wishlist = __locals.wishlist,
+  orders = __locals.orders,
+  order = __locals.order,
+  orderId = __locals.orderId,
+  order_id = __locals.order_id,
+  payment_status = __locals.payment_status,
+  payments = __locals.payments,
+  payment = __locals.payment,
+  transactionId = __locals.transactionId,
+  transactions = __locals.transactions,
+  contacts = __locals.contacts,
+  contact = __locals.contact,
+  posts = __locals.posts,
+  post = __locals.post,
+  subscribers = __locals.subscribers,
+  users = __locals.users,
+  settings = __locals.settings,
+  coupons = __locals.coupons,
+  stats = __locals.stats,
+  admin = __locals.admin,
+  filename = __locals.filename,
+  path = __locals.path;
     ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <meta name=\"description\" content=\"")
     ; __append(escapeFn( post.excerpt ))
     ; __append("\">\r\n    <title>")
@@ -79,7 +120,6 @@ function encode_char(c) {
     ; __append("\r\n\r\n            <!-- Back to Blog -->\r\n            <div class=\"text-center mt-5\">\r\n                <a href=\"/blog\" class=\"btn btn-outline-custom\"><i class=\"fas fa-arrow-left me-2\"></i>Back to Blog</a>\r\n            </div>\r\n        </div>\r\n    </section>\r\n\r\n    ")
     ; __append( include('partials/footer') )
     ; __append("\r\n\r\n    <!-- Scripts -->\r\n    <script src=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js\"></script>\r\n    <script src=\"https://unpkg.com/aos@2.3.1/dist/aos.js\"></script>\r\n    <script src=\"/js/auth.js\"></script>\r\n    <script src=\"/js/cart.js\"></script>\r\n    \r\n    <script>\r\n        AOS.init({\r\n            duration: 800,\r\n            once: true,\r\n            offset: 100\r\n        });\r\n    </script>\r\n</body>\r\n</html>")
-  }
   return __output;
 
 };

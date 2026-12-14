@@ -1,4 +1,4 @@
-// precompile-ejs.js  (repo root — NOT under scripts/)
+// precompile-ejs.js  (repo root)
 const fs = require('fs');
 const path = require('path');
 const ejs = require('ejs');
@@ -6,6 +6,59 @@ const ejs = require('ejs');
 const ROOT = __dirname;
 const VIEWS_DIR = path.join(ROOT, 'views');
 const OUT_DIR = path.join(ROOT, 'compiled-views');
+
+// Locals used across views/partials. Add names here if you get ReferenceError: x is not defined
+const DESTRUCTURED_LOCALS = [
+  // auth / session
+  'user',
+  'isLoggedIn',
+  'session',
+
+  // common page / flash
+  'query',
+  'messages',
+  'error',
+  'success',
+  'title',
+  'body',
+
+  // search / lists
+  'total',
+  'page',
+  'pages',
+  'products',
+  'product',
+  'results',
+  'categories',
+  'category',
+
+  // cart / checkout / orders / payments
+  'cart',
+  'wishlist',
+  'orders',
+  'order',
+  'orderId',
+  'order_id',
+  'payment_status',
+  'payments',
+  'payment',
+  'transactionId',
+  'transactions',
+
+  // admin / content
+  'contacts',
+  'contact',
+  'posts',
+  'post',
+  'subscribers',
+  'users',
+  'settings',
+  'coupons',
+  'stats',
+  'admin',
+  'filename',
+  'path'
+];
 
 function walk(dir, files = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -40,28 +93,28 @@ function main() {
     const name = relativeViewName(file);
     const source = fs.readFileSync(file, 'utf8');
 
+    // strict: true is required for Cloudflare Workers (ESM = always strict).
+    // _with: false is implied. destructuredLocals keeps bare names working.
     const fn = ejs.compile(source, {
       filename: file,
       client: true,
       compileDebug: false,
-      strict: false,
-      _with: true
+      strict: true,
+      _with: false,
+      destructuredLocals: DESTRUCTURED_LOCALS
     });
 
     const outFile = path.join(OUT_DIR, `${name}.js`);
     ensureDir(outFile);
-    fs.writeFileSync(
-      outFile,
-      `module.exports = ${fn.toString()};\n`,  // no "use strict"
-      'utf8'
-    );
+
+    // Do not prepend an extra "use strict"; EJS already emits it when strict: true.
+    fs.writeFileSync(outFile, `module.exports = ${fn.toString()};\n`, 'utf8');
     names.push(name);
     console.log('compiled:', name);
   }
 
-  // Static registry so Wrangler bundles every template
+  // Static registry so Wrangler can bundle every template
   const lines = [
-    '"use strict";',
     'const templates = Object.create(null);',
     ''
   ];
@@ -73,7 +126,18 @@ function main() {
   lines.push('', 'module.exports = templates;', '');
   fs.writeFileSync(path.join(OUT_DIR, 'registry.js'), lines.join('\n'), 'utf8');
 
-  console.log(`\nDone. ${names.length} templates → compiled-views/registry.js`);
+  // Optional manifest for ejsPrecompiledEngine.js
+  const manifest = {};
+  for (const name of names) {
+    manifest[name] = `${name}.js`;
+  }
+  fs.writeFileSync(
+    path.join(OUT_DIR, 'manifest.json'),
+    JSON.stringify(manifest, null, 2) + '\n',
+    'utf8'
+  );
+
+  console.log(`\nDone. ${names.length} templates → compiled-views/`);
 }
 
 main();
