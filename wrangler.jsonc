@@ -1,3 +1,4 @@
+
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "uzyhomes",
@@ -6,6 +7,13 @@
   "compatibility_flags": [
     "nodejs_compat",
     "nodejs_compat_populate_process_env"
+  ],
+  "find_additional_modules": true,
+  "rules": [
+    {
+      "type": "Text",
+      "globs": ["views/**/*.ejs"]
+    }
   ],
   "observability": {
     "enabled": true
