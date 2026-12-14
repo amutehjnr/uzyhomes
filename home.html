@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="UZYHOMES - Quiet luxury bedding, interiors, and décor designed with intention. Crafted for discerning eyes, calm souls, and homes that deserve more.">
+    <meta name="keywords" content="luxury bedding, interior design, quiet luxury, premium décor, Abuja, Nigeria">
+    
+    <title>UZYHOMES — Quiet Luxury Living</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+</head>
+<body class="quiet-luxury">
+  <!-- FIXED: Pass user variable to header -->
+  <style>
+    /* Modern expanding search bar */
+    .search-container {
+        position: relative;
+        display: inline-block;
+    }
+    
+    .expanding-search {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.9);
+        width: 0;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 10000;
+    }
+    
+    .expanding-search.active {
+        width: 90%;
+        max-width: 600px;
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    
+    .search-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        overflow: hidden;
+    }
+    
+    .search-header {
+        padding: 1rem 1.5rem;
+        background: var(--color-charcoal);
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .search-header h4 {
+        margin: 0;
+        font-size: 1rem;
+        color: white;
+    }
+    
+    .close-search-btn {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.2rem;
+        cursor: pointer;
+        padding: 0;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        transition: all 0.2s;
+    }
+    
+    .close-search-btn:hover {
+        background: rgba(255,255,255,0.2);
+        transform: rotate(90deg);
+    }
+    
+    .search-body {
+        padding: 1.5rem;
+    }
+    
+    .search-input-group {
+        position: relative;
+        margin-bottom: 1rem;
+    }
+    
+    .search-input-group i {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--color-grey);
+    }
+    
+    .search-input-group input {
+        width: 100%;
+        padding: 12px 15px 12px 45px;
+        font-size: 1rem;
+        border: 1px solid var(--color-sand);
+        border-radius: 8px;
+        outline: none;
+        transition: all 0.2s;
+        font-family: var(--font-sans);
+    }
+    
+    .search-input-group input:focus {
+        border-color: var(--color-clay);
+        box-shadow: 0 0 0 3px rgba(166,138,111,0.1);
+    }
+    
+    .search-results {
+        max-height: 300px;
+        overflow-y: auto;
+    }
+    
+    .search-result-item {
+        padding: 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    
+    .search-result-item:hover {
+        background: var(--color-stone);
+        transform: translateX(5px);
+    }
+    
+    .search-result-icon {
+        width: 40px;
+        height: 40px;
+        background: var(--color-stone);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-clay);
+    }
+    
+    .search-result-info h4 {
+        margin: 0;
+        font-size: 0.95rem;
+        font-weight: 500;
+    }
+    
+    .search-result-info p {
+        margin: 0;
+        font-size: 0.8rem;
+        color: var(--color-grey);
+    }
+    
+    /* Overlay background */
+    .search-overlay-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.5);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: 9999;
+        backdrop-filter: blur(4px);
+    }
+    
+    .search-overlay-bg.active {
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    @media (max-width: 768px) {
+        .expanding-search.active {
+            width: 95%;
+        }
+    }
+
+    /* Results inside search panel */
+    .search-results-panel {
+        max-height: 420px;
+        overflow-y: auto;
+        padding: 8px 0;
+    }
+    .search-results-panel:empty { display: none; }
+
+    .search-section-label {
+        padding: 8px 20px 4px;
+        font-size: 0.68rem;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #A68A6F;
+        font-weight: 500;
+    }
+
+    .search-result-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 10px 20px;
+        cursor: pointer;
+        transition: background 0.15s;
+        text-decoration: none;
+        color: inherit;
+    }
+    .search-result-item:hover { background: #faf9f7; }
+    .search-result-item:last-child { border-bottom: none; }
+
+    .sri-thumb {
+        width: 46px; height: 46px;
+        border-radius: 8px;
+        object-fit: cover;
+        background: #f5f3f0;
+        flex-shrink: 0;
+        display: flex; align-items: center; justify-content: center;
+        overflow: hidden;
+    }
+    .sri-thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+    .sri-thumb i { color: #A68A6F; font-size: 1.2rem; }
+
+    .sri-body { flex: 1; min-width: 0; }
+    .sri-title {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #2D2D2D;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin-bottom: 2px;
+    }
+    .sri-sub { font-size: 0.75rem; color: #999; }
+    .sri-price {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #A68A6F;
+        flex-shrink: 0;
+    }
+
+    .search-footer {
+        border-top: 1px solid #f0ece6;
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .search-footer-tip { font-size: 0.78rem; color: #b0a898; }
+    .search-footer-tip kbd {
+        background: #f5f3f0;
+        border: 1px solid #e0dbd5;
+        border-radius: 4px;
+        padding: 1px 5px;
+        font-size: 0.7rem;
+        font-family: monospace;
+    }
+    .view-all-link {
+        font-size: 0.82rem;
+        color: #2D2D2D;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-weight: 500;
+    }
+    .view-all-link:hover { color: #A68A6F; }
+
+    .search-loading { display: flex; align-items: center; gap: 10px; padding: 20px; color: #999; font-size: 0.9rem; }
+    .search-spinner { width: 18px; height: 18px; border: 2px solid #e0dbd5; border-top-color: #A68A6F; border-radius: 50%; animation: srSpin 0.6s linear infinite; }
+    @keyframes srSpin { to { transform: rotate(360deg); } }
+
+    .search-no-results {
+        text-align: center;
+        padding: 28px 20px;
+        color: #999;
+    }
+    .search-no-results i { font-size: 2rem; color: #D9D1C7; margin-bottom: 10px; display: block; }
+    .search-no-results p { margin: 0; font-size: 0.9rem; }
+
+    /* Desktop nested dropdowns */
+    .dropdown-submenu { position: relative; }
+    .dropdown-submenu .dropdown-menu { top: 0; left: 100%; margin-top: -1px; }
+    .dropdown-submenu:hover > .dropdown-menu { display: block; }
+    .dropend .dropdown-menu { top: 0; right: auto; left: 100%; }
+    .dropdown-submenu span.dropdown-item { cursor: pointer; }
+    .dropdown-submenu span.dropdown-item:hover { background-color: #f8f9fa; }
+
+    @media (max-width: 991px) {
+        .navbar-nav .dropdown-menu { background:#fff; border:1px solid rgba(0,0,0,0.15); border-radius:.5rem; padding:.5rem 0; margin-top:.5rem; }
+        .navbar-nav span.dropdown-toggle { display:block; padding:.5rem 1rem; color:rgba(0,0,0,.55); text-decoration:none; cursor:pointer; }
+        .navbar-nav span.dropdown-toggle:hover { color:rgba(0,0,0,.7); }
+    }
+</style>
+
+<!-- views/partials/header.ejs -->
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container-fluid">
+        <!-- Desktop Dropdown Container -->
+        <div class="desktop-dropdown-container">
+            <div class="desktop-dropdown">
+                <button class="btn dropdown-toggle d-flex align-items-center" type="button" id="desktopDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                    <span class="navbar-toggler-icon me-2"></span>
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="desktopDropdown">
+                    <li><a class="dropdown-item" href="/">Home</a></li>                    
+                    <li><a class="dropdown-item" href="/interiors">Interiors</a></li>
+                    
+                    <!-- Shop as dropdown only (not a link) -->
+                    <li class="dropdown-submenu dropend">
+                        <span class="dropdown-item dropdown-toggle" style="cursor: pointer;">Shop</span>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/decor">Decor</a></li>
+                            <li><a class="dropdown-item" href="/bedding">Bedding</a></li>
+                            <li><a class="dropdown-item" href="/furniture">Furniture</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li><a class="dropdown-item" href="/blog">Blog</a></li>
+                    <li><a class="dropdown-item" href="/portfolio">Portfolio</a></li>
+                    <li><a class="dropdown-item" href="/about">About</a></li>
+                    <li><a class="dropdown-item" href="/contact">Subscribe</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Centered Logo -->
+        <a class="navbar-brand mx-auto" href="/" aria-label="UZYHOMES Home">
+            <img 
+                src="/images/UzyHomes.png" 
+                alt="UZYHOMES"
+                class="brand-logo"
+                loading="eager"
+            >
+        </a>
+
+        <!-- Desktop Icons Container -->
+        <div class="desktop-icons">
+            <a href="#" class="nav-icon me-3 search-icon">
+                <i class="fas fa-search"></i>
+            </a>
+            <a href="/cart" class="nav-icon me-4 position-relative">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </a>
+            
+                <a href="/login" class="nav-icon me-3" aria-label="Login">
+                    <i class="fas fa-user"></i>
+                </a>
+            
+            <a href="/contact" class="btn-book ms-2">Book Consultation</a>
+        </div>
+
+        <!-- Mobile Icons Container -->
+        <div class="mobile-icons">
+            <a href="#" class="nav-icon me-3 search-icon">
+                <i class="fas fa-search"></i>
+            </a>
+            <a href="/cart" class="nav-icon me-3 position-relative">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="mobileCartCount">0</span>
+            </a>
+            <button class="navbar-toggler border-0 p-0" type="button" data-bs-toggle="collapse" data-bs-target="#mobileNav" aria-controls="mobileNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div class="collapse navbar-collapse" id="mobileNav">
+        <div class="container-fluid py-3">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="/">Home</a></li>                
+                <li class="nav-item"><a class="nav-link" href="/interiors">Interiors</a></li>
+                
+                <!-- Shop as NON-LINK dropdown for mobile - prevents navbar collapse -->
+                <li class="nav-item dropdown" id="mobileShopItem">
+                    <span class="nav-link dropdown-toggle" style="cursor: pointer;" id="mobileShopDropdown" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" onclick="event.stopPropagation();">
+                        Shop
+                    </span>
+                    <ul class="dropdown-menu" aria-labelledby="mobileShopDropdown">
+                        <li><a class="dropdown-item" href="/decor">Decor</a></li>
+                        <li><a class="dropdown-item" href="/bedding">Bedding</a></li>
+                        <li><a class="dropdown-item" href="/furniture">Furniture</a></li>
+                    </ul>
+                </li>
+                
+                <li class="nav-item"><a class="nav-link" href="/blog">Blog</a></li>
+                <li class="nav-item"><a class="nav-link" href="/portfolio">Portfolio</a></li>
+                <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="/contact">Subscribe</a></li>
+            </ul>
+            
+            <div class="d-flex flex-column mt-3 pt-3 border-top">
+                
+                    <a href="/login" class="nav-link mb-2">
+                        <i class="fas fa-user me-2"></i>Login
+                    </a>
+                
+                <a href="/contact" class="btn-book text-center mt-2">Book Consultation</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Search Overlay Background -->
+<div class="search-overlay-bg" id="searchOverlayBg"></div>
+
+<!-- Expanding Search Modal -->
+<div class="expanding-search" id="expandingSearch">
+    <div class="search-card">
+        <div class="search-header">
+            <h4>Search UZYHOMES</h4>
+            <button class="close-search-btn" id="closeSearchBtn" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-body">
+            <div class="search-input-group">
+                <i class="fas fa-search"></i>
+                <input type="text" id="headerSearchInput"
+                   placeholder="Search products, blog posts, pages…"
+                autocomplete="off" spellcheck="false">
+            </div>
+            <div class="search-results" id="searchResultsPanel">
+                <div style="text-align: center; padding: 20px; color: var(--color-grey);">
+                    Start typing to search...
+                </div>
+            </div>
+            <!-- Footer tips -->
+            <div class="search-footer">
+                <span class="search-footer-tip">
+                    <kbd>↵</kbd> to search &nbsp; <kbd>ESC</kbd> to close
+                </span>
+                <a href="#" class="view-all-link" id="viewAllLink" style="display:none">
+                    View all results <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<style>
+    /* Desktop nested dropdown on hover */
+    .dropdown-submenu {
+        position: relative;
+    }
+    
+    .dropdown-submenu .dropdown-menu {
+        top: 0;
+        left: 100%;
+        margin-top: -1px;
+        margin-left: 0;
+    }
+    
+    .dropdown-submenu:hover > .dropdown-menu {
+        display: block;
+    }
+    
+    .dropdown-submenu > .dropdown-toggle:active {
+        pointer-events: none;
+    }
+    
+    /* Make sure Shop text doesn't look like a link */
+    .dropdown-submenu span.dropdown-item {
+        cursor: pointer;
+    }
+    
+    .dropdown-submenu span.dropdown-item:hover {
+        background-color: #f8f9fa;
+    }
+    
+    /* Adjust for RTL if needed */
+    .dropend .dropdown-menu {
+        top: 0;
+        right: auto;
+        left: 100%;
+    }
+
+    /* Mobile specific styles */
+    @media (max-width: 991px) {
+        /* Ensure dropdowns are properly styled on mobile */
+        .navbar-nav .dropdown-menu {
+            background-color: #fff;
+            border: 1px solid rgba(0,0,0,0.15);
+            border-radius: 0.5rem;
+            padding: 0.5rem 0;
+            margin-top: 0.5rem;
+        }
+        
+        .dropdown-item {
+            padding: 0.5rem 1.5rem;
+        }
+        
+        .dropdown-item:hover {
+            background-color: #f8f9fa;
+        }
+        
+        /* Make span dropdown-toggle look like nav-link */
+        .navbar-nav .nav-link.dropdown-toggle,
+        .navbar-nav span.dropdown-toggle {
+            display: block;
+            padding: 0.5rem 1rem;
+            color: rgba(0,0,0,0.55);
+            text-decoration: none;
+        }
+        
+        .navbar-nav span.dropdown-toggle {
+            cursor: pointer;
+        }
+        
+        .navbar-nav span.dropdown-toggle:hover {
+            color: rgba(0,0,0,0.7);
+        }
+    }
+</style>
+
+<!-- Pass user data to JavaScript -->
+<script>
+    window.userData = {
+        isLoggedIn: false,
+        
+    };
+    console.log('Header loaded - User logged in:', window.userData.isLoggedIn);
+    
+    // Prevent navbar collapse when clicking on Shop dropdown
+    document.addEventListener('DOMContentLoaded', function() {
+        // Get the mobile shop dropdown element
+        const mobileShopDropdown = document.getElementById('mobileShopDropdown');
+        
+        if (mobileShopDropdown) {
+            // Stop event propagation to prevent navbar collapse
+            mobileShopDropdown.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            });
+        }
+        
+        // Also prevent collapse when clicking inside dropdown menu
+        const dropdownMenus = document.querySelectorAll('#mobileNav .dropdown-menu');
+        dropdownMenus.forEach(function(menu) {
+            menu.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+        });
+        
+        // Re-initialize all dropdowns
+        var dropdownElementList = [].slice.call(document.querySelectorAll('.dropdown-toggle'));
+        dropdownElementList.map(function(dropdownToggleEl) {
+            return new bootstrap.Dropdown(dropdownToggleEl);
+        });
+    });
+
+    // Add inside the DOMContentLoaded block in header.ejs
+async function updateCartCount() {
+    try {
+        const res = await fetch('/cart/count', { credentials: 'same-origin' });
+        const data = await res.json();
+        const count = data.count || 0;
+        document.querySelectorAll('#cartCount, #mobileCartCount, .cart-count').forEach(el => {
+            el.textContent = count;
+            el.style.display = count > 0 ? 'flex' : 'none';
+        });
+    } catch (err) {
+        console.error('Cart count error:', err);
+    }
+}
+
+// Call on page load
+updateCartCount();
+</script>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   SEARCH ENGINE
+═══════════════════════════════════════════════════════════════ */
+(function() {
+    const overlay     = document.getElementById('searchOverlayBg');
+    const searchBox   = document.getElementById('expandingSearch');
+    const input       = document.getElementById('headerSearchInput');
+    const panel       = document.getElementById('searchResultsPanel');
+    const closeBtn    = document.getElementById('closeSearchBtn');
+    const viewAllLink = document.getElementById('viewAllLink');
+
+    let debounceTimer = null;
+    let currentQuery  = '';
+
+    /* Open / close */
+    function openSearch() {
+        overlay.classList.add('active');
+        searchBox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => input.focus(), 120);
+    }
+
+    function closeSearch() {
+        overlay.classList.remove('active');
+        searchBox.classList.remove('active');
+        document.body.style.overflow = '';
+        input.value = '';
+        currentQuery = '';
+        panel.innerHTML = '';
+        viewAllLink.style.display = 'none';
+    }
+
+    /* Triggers */
+    document.querySelectorAll('.search-icon').forEach(btn => {
+        btn.addEventListener('click', e => { e.preventDefault(); openSearch(); });
+    });
+    closeBtn.addEventListener('click', closeSearch);
+    overlay.addEventListener('click', closeSearch);
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeSearch();
+        if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); openSearch(); }
+    });
+
+    /* Input handler */
+    input.addEventListener('input', () => {
+        const q = input.value.trim();
+
+        clearTimeout(debounceTimer);
+
+        if (q.length < 2) {
+            panel.innerHTML = '';
+            viewAllLink.style.display = 'none';
+            return;
+        }
+
+        // Show loader immediately
+        panel.innerHTML = `<div class="search-loading">
+            <div class="search-spinner"></div>
+            <span>Searching…</span>
+        </div>`;
+
+        debounceTimer = setTimeout(() => fetchLiveResults(q), 280);
+    });
+
+    /* Enter = go to full search page */
+    input.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+            const q = input.value.trim();
+            if (q.length >= 2) {
+                window.location.href = `/search?q=${encodeURIComponent(q)}`;
+            }
+        }
+    });
+
+    /* Live search fetch */
+    async function fetchLiveResults(q) {
+        if (q === currentQuery) return;
+        currentQuery = q;
+
+        try {
+            const res  = await fetch(`/api/search?q=${encodeURIComponent(q)}&limit=8`);
+            const data = await res.json();
+
+            if (q !== currentQuery) return; // stale
+
+            if (!data.success || !data.results || data.results.length === 0) {
+                renderNoResults(q);
+                return;
+            }
+
+            renderLiveResults(data.results, q, data.total);
+
+        } catch (err) {
+            console.error('Live search error:', err);
+            panel.innerHTML = `<div class="search-no-results"><i class="fas fa-exclamation-circle"></i><p>Search unavailable. <a href="/search?q=${encodeURIComponent(q)}">Try full search →</a></p></div>`;
+        }
+    }
+
+    /* Render helpers */
+    function renderNoResults(q) {
+        panel.innerHTML = `<div class="search-no-results">
+            <i class="fas fa-search"></i>
+            <p>No results for "<strong>${esc(q)}</strong>". <a href="/search?q=${encodeURIComponent(q)}" style="color:#A68A6F">Browse all →</a></p>
+        </div>`;
+        viewAllLink.style.display = 'none';
+    }
+
+    function renderLiveResults(results, q, total) {
+        const products = results.filter(r => r.type === 'Product');
+        const blogs    = results.filter(r => r.type === 'Blog');
+        const pages    = results.filter(r => r.type === 'Page');
+
+        let html = '';
+
+        if (products.length) {
+            html += `<div class="search-section-label">Products</div>`;
+            html += products.map(r => itemHtml(r)).join('');
+        }
+        if (blogs.length) {
+            html += `<div class="search-section-label">Blog Posts</div>`;
+            html += blogs.map(r => itemHtml(r)).join('');
+        }
+        if (pages.length) {
+            html += `<div class="search-section-label">Pages</div>`;
+            html += pages.map(r => itemHtml(r)).join('');
+        }
+
+        panel.innerHTML = html;
+
+        // View-all link
+        viewAllLink.style.display = 'flex';
+        viewAllLink.href = `/search?q=${encodeURIComponent(q)}`;
+        viewAllLink.innerHTML = `View all ${total} results <i class="fas fa-arrow-right" style="margin-left:4px"></i>`;
+    }
+
+    function itemHtml(r) {
+        const thumbHtml = r.image
+            ? `<div class="sri-thumb"><img src="${esc(r.image)}" alt="${esc(r.title)}" loading="lazy"></div>`
+            : `<div class="sri-thumb"><i class="fas ${typeIcon(r.type)}"></i></div>`;
+
+        const priceHtml = r.type === 'Product' && r.price
+            ? `<span class="sri-price">₦${Number(r.price).toLocaleString()}</span>`
+            : '';
+
+        return `<a class="search-result-item" href="${esc(r.url)}">
+            ${thumbHtml}
+            <div class="sri-body">
+                <div class="sri-title">${highlightText(esc(r.title), currentQuery)}</div>
+                <div class="sri-sub">${esc(r.subtitle || r.type)}</div>
+            </div>
+            ${priceHtml}
+        </a>`;
+    }
+
+    function typeIcon(type) {
+        return { Product: 'fa-tag', Blog: 'fa-newspaper', Page: 'fa-file' }[type] || 'fa-circle';
+    }
+
+    function highlightText(text, q) {
+        if (!q || q.length < 2) return text;
+        const safe = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return text.replace(new RegExp(`(${safe})`, 'gi'), '<mark style="background:#fff3cd;padding:0 2px;border-radius:2px">$1</mark>');
+    }
+
+    function esc(s) {
+        const m = { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;' };
+        return String(s || '').replace(/[&<>"']/g, c => m[c]);
+    }
+
+})();
+</script>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-image">
+            <img src="/videos/hero-bg.jpg" alt="Hero Background" class="img-fluid">
+        </div>
+        
+        <div class="hero-content">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 text-center">
+                        <h1 class="hero-title">
+                            Crafted for discerning eyes, calm souls, and homes that deserve more.
+                        </h1>
+                        <p class="hero-subtitle">
+                            Quiet luxury bedding, interiors, and décor designed with intention.
+                        </p>
+                        <div class="hero-buttons mt-5">
+                            <a href="/bedding" class="btn btn-outline-light btn-lg me-3">Shop Bedding</a>
+                            <a href="/interiors" class="btn btn-outline-light btn-lg">Explore Interiors</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Essence -->
+    <section class="section-py">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="section-title mb-4">UZYHOMES is a creative house rooted in quiet luxury and intentional living.</h2>
+                    <p class="lead">
+                        We design serene interiors, refined bedding, and décor that feels personal, calm, and timeless. 
+                        Every creation carries our signature feeling: warmth, calm, clarity, and quiet excellence.
+                    </p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="essence-image">
+                        <img src="/images/essence.jpg" alt="UZYHOMES Brand Essence" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Collection -->
+    <section class="section-py bg-light">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <span class="section-label">New Collection</span>
+                    <h2 class="section-title">THE BEDDING ESSENTIALS</h2>
+                    <p class="collection-subtitle">
+                        Inspired by stillness. Designed for deep rest. Crafted with quiet sophistication.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Product 1 -->
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="/images/nature-1.jpg" alt="Nature Collection Bedding" class="img-fluid">
+                            <div class="product-overlay">
+                                <a href="/bedding" class="btn btn-outline-light">View Details</a>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3>Bedsheet Collection</h3>
+                            <p class="product-price"></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="/images/nature-2.jpg" alt="Nature Collection Duvet" class="img-fluid">
+                            <div class="product-overlay">
+                                <a href="/bedding" class="btn btn-outline-light">View Details</a>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3>Duvet Collection</h3>
+                            <p class="product-price"></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="/images/nature-3.jpg" alt="Nature Collection Pillows" class="img-fluid">
+                            <div class="product-overlay">
+                                <a href="/bedding" class="btn btn-outline-light">View Details</a>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3>Fiber Pillow</h3>
+                            <p class="product-price"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="/bedding" class="btn btn-outline-dark">Shop Collection</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Offer -->
+    <section class="section-py">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title">What We Offer</h2>
+                </div>
+            </div>
+            
+            <div class="row g-4">                
+                
+                <div class="col-md-4">
+                    <div class="service-card text-center">
+                        <div class="service-icon mb-4">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h3>Interior Design</h3>
+                        <p>
+                            Serene spaces shaped by harmony, balance, and intentional detail. 
+                            We transform rooms into peaceful sanctuaries.
+                        </p>
+                        <a href="/interiors" class="service-link">Our Process →</a>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="service-card text-center">
+                        <div class="service-icon mb-4">
+                            <i class="fas fa-couch"></i>
+                        </div>
+                        <h3>Décor Collections</h3>
+                        <p>
+                            Thoughtfully selected pieces that elevate your home subtly. 
+                            Each item is chosen for its beauty, quality, and quiet presence.
+                        </p>
+                        <a href="/decor" class="service-link">View Décor →</a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="service-card text-center">
+                        <div class="service-icon mb-4">
+                            <i class="fas fa-feather-alt"></i>
+                        </div>
+                        <h3>Luxury Bedding</h3>
+                        <p>
+                            Soft, premium bedding curated for calm, comfort, and refined living. 
+                            Each piece is designed with intention and crafted for deep rest.
+                        </p>
+                        <a href="/bedding" class="service-link">Explore Bedding →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interiors Feature -->
+    <section class="section-py bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="before-after-slider">
+                        <div class="slider-container">
+                            <div class="before-image">
+                                <img src="/images/before.jpg" alt="Before interior">
+                            </div>
+                            <div class="after-image">
+                                <img src="/images/after.jpg" alt="After interior">
+                            </div>
+                            <div class="slider-handle"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 ps-lg-5">
+                    <h2 class="section-title mb-4">
+                        Transforming spaces with calm, beauty, and intention.
+                    </h2>
+                    <p class="lead mb-4">
+                        Eliminating the superfluous to proiritize peace.
+                        At Uzy Homes, we specialize in high-end minimalisim that proritizes warmth and comfort. 
+                        We design enviroments that don't just house life; but instead they enhance it. 
+                    </p>
+                    <div class="mt-4">
+                        <a href="/portfolio" class="btn btn-outline-dark me-3">View Portfolio</a>
+                        <a href="/contact" class="btn btn-dark">Book Consultation</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Preview -->
+    <section class="section-py">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title">Portfolio Preview</h2>
+                    <p class="lead">A gallery of our creative story and completed projects.</p>
+                </div>
+            </div>
+            
+            <div class="row g-3">
+                <div class="col-md-6 col-lg-3">
+                    <a href="/portfolio" class="portfolio-item">
+                        <img src="/images/1.jpg" alt="Bedding Campaign" class="img-fluid">
+                        <div class="portfolio-overlay">
+                            <span>Bedding Campaign</span>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <a href="/portfolio" class="portfolio-item">
+                        <img src="/images/2.jpg" alt="Living Room Design" class="img-fluid">
+                        <div class="portfolio-overlay">
+                            <span>Living Room</span>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <a href="/portfolio" class="portfolio-item">
+                        <img src="/images/3.jpg" alt="Bedroom Styling" class="img-fluid">
+                        <div class="portfolio-overlay">
+                            <span>Bedroom Styling</span>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <a href="/portfolio" class="portfolio-item">
+                        <img src="/images/4.jpg" alt="Décor Details" class="img-fluid">
+                        <div class="portfolio-overlay">
+                            <span>Décor Details</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="/portfolio" class="btn btn-outline-dark">View Full Portfolio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Press Section -->
+    <section class="section-py bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <span class="section-label">As featured in</span>
+                    <h2 class="section-title mb-4">Affluence Magazine</h2>
+                    <blockquote class="testimonial">
+                        "UZYHOMES brings a new standard of comfort and quiet luxury to Nigerian interiors. 
+                        Their attention to detail and commitment to intentional design is truly remarkable."
+                    </blockquote>
+                    <p class="testimonial-author">— Affluence Magazine, October 2025</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section-py cta-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title mb-4">Design a space that feels like a deep breath.</h2>
+                    <p class="lead mb-5">
+                        Your home should be your sanctuary. Let us help you create a space that 
+                        reflects your essence and nurtures your wellbeing.
+                    </p>
+                    <div class="cta-buttons">
+                        <a href="/bedding" class="btn btn-dark btn-lg me-3">Shop Bedding</a>
+                        <a href="/contact" class="btn btn-outline-dark btn-lg">Work With Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <a class="navbar-brand" href="/" style="display: inline-block; margin-bottom: 1rem;">
+                    <img src="/images/UzyHomes.png" alt="UZY HOMES" class="footer-logo" style="height: 190px; width: auto; display: block;">
+                </a>
+                <p class="footer-text" style="margin-top: 8rem !important; clear: both;">
+                  Quiet luxury bedding, interiors, and décor designed with intention. 
+                  Crafted for discerning eyes, calm souls, and homes that deserve more.
+                </p>
+            </div>
+            <!-- ... rest of your footer columns ... -->
+        </div>
+        
+        <hr class="footer-divider">
+        
+        <div class="row">
+            <div class="col-md-6">
+                <p class="copyright">
+                    &copy; 2026 UZY HOMES — Quiet Luxury Living. All rights reserved.
+                </p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <ul class="footer-links inline">
+                    <li><a href="/privacy">Privacy Policy</a></li>
+                    <li><a href="/terms">Terms of Service</a></li>
+                    <li><a href="/shipping">Shipping Policy</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <!-- Floating Social Widget -->
+    <div class="floating-social-widget">
+        <div class="social-widget-toggle">
+            <i class="fas fa-comment-alt"></i>
+        </div>
+        <div class="social-widget-content">
+            <div class="social-widget-header">
+                <h6>Connect With Us</h6>
+                <p>Follow for inspiration & updates</p>
+            </div>
+            <div class="social-widget-links">
+                <a href="#" class="social-icon instagram" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                    <span>Instagram</span>
+                </a>
+                <a href="#" class="social-icon pinterest" title="Pinterest">
+                    <i class="fab fa-pinterest"></i>
+                    <span>Pinterest</span>
+                </a>
+                <a href="#" class="social-icon facebook" title="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                    <span>Facebook</span>
+                </a>
+                <a href="#" class="social-icon youtube" title="YouTube">
+                    <i class="fab fa-youtube"></i>
+                    <span>YouTube</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    const widget = document.querySelector('.floating-social-widget');
+    const toggle = document.querySelector('.social-widget-toggle');
+    
+    // Toggle widget on click
+    toggle.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        widget.classList.toggle('active');
+    });
+    
+    // Close widget when clicking outside
+    document.addEventListener('click', function(e) {
+        if (!widget.contains(e.target)) {
+            widget.classList.remove('active');
+        }
+    });
+    
+    // Close widget on escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            widget.classList.remove('active');
+        }
+    });
+    
+    // Optional: Add hover functionality for desktop only
+    if (window.innerWidth > 768) {
+        let hoverTimer;
+        
+        widget.addEventListener('mouseenter', function() {
+            clearTimeout(hoverTimer);
+            widget.classList.add('active');
+        });
+        
+        widget.addEventListener('mouseleave', function() {
+            hoverTimer = setTimeout(() => {
+                widget.classList.remove('active');
+            }, 300);
+        });
+    }
+});
+</script>
+    <!-- Custom JS -->
+     <script src="/js/auth.js"></script>
+     <script src="/js/cart.js"></script>
+    <script src="/js/main.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

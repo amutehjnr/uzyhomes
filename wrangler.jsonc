@@ -16,6 +16,9 @@
       "globs": ["views/**/*.ejs"]
     }
   ],
+  "assets": {
+    "directory": "./public"
+  },
   "observability": {
     "enabled": true
   }
