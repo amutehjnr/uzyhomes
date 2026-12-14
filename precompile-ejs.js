@@ -52,7 +52,7 @@ function main() {
     ensureDir(outFile);
     fs.writeFileSync(
       outFile,
-      `"use strict";\nmodule.exports = ${fn.toString()};\n`,
+      `module.exports = ${fn.toString()};\n`,  // no "use strict"
       'utf8'
     );
     names.push(name);

@@ -1,4 +1,3 @@
-"use strict";
 module.exports = function anonymous(locals, escapeFn, include, rethrow
 ) {
 escapeFn = escapeFn || function (markup) {
