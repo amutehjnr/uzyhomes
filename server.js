@@ -11,7 +11,7 @@ const session = require('express-session');
 const cookieParser = require('cookie-parser');
 require('dotenv').config();
 const flash = require('connect-flash');
-const MongoStore = require('connect-mongo');
+const { MongoStore } = require('connect-mongo');
 
 const connectDB = require('./config/database');
 
@@ -40,7 +40,6 @@ const logger = require('./config/logger');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-const path = require('path');
 
 const ROOT_DIR = process.cwd();
 
@@ -93,7 +92,62 @@ app.use(compression());
 app.use(morgan('combined', { stream: { write: (message) => logger.info(message.trim()) } }));
 app.use(flash());
 
-const limiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 100, message: 'Too many requests from this IP, please try again later' });
+// Cloudflare-compatible rate-limit store (no setInterval)
+const rateLimitStore = {
+  hits: new Map(),
+  windowMs: 15 * 60 * 1000,
+
+  init(options) {
+    this.windowMs = options.windowMs;
+  },
+
+  increment(key) {
+    const now = Date.now();
+    let record = this.hits.get(key);
+
+    if (!record || record.resetTime <= now) {
+      record = {
+        totalHits: 0,
+        resetTime: now + this.windowMs
+      };
+    }
+
+    record.totalHits += 1;
+    this.hits.set(key, record);
+
+    return {
+      totalHits: record.totalHits,
+      resetTime: new Date(record.resetTime)
+    };
+  },
+
+  decrement(key) {
+    const record = this.hits.get(key);
+    if (!record) return;
+
+    record.totalHits -= 1;
+
+    if (record.totalHits <= 0) {
+      this.hits.delete(key);
+    }
+  },
+
+  resetKey(key) {
+    this.hits.delete(key);
+  },
+
+  resetAll() {
+    this.hits.clear();
+  }
+};
+
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 100,
+  message: 'Too many requests from this IP, please try again later',
+  store: rateLimitStore
+});
+
 app.use('/api/', limiter);
 
 // Webhooks MUST be before JSON parsing
