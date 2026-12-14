@@ -33,19 +33,23 @@ const authController = require('./controllers/authController');
 const addressController = require('./controllers/addressController');
 const productController = require('./controllers/productController');
 const searchRoutes = require('./routes/searchRoutes');
-const ejs = require('ejs');
+
 
 const { authenticateToken } = require('./middleware/auth');
 const { globalErrorHandler } = require('./middleware/errorHandler');
 const logger = require('./config/logger');
+const precompiledEngine = require('./config/ejsPrecompiledEngine');
 
 const app = express();
-app.engine('ejs', ejs.renderFile);
+
 const PORT = process.env.PORT || 5000;
 
 const ROOT_DIR = process.cwd();
-
+app.engine('ejs', precompiledEngine);
 app.set('view engine', 'ejs');
+app.set('views', path.join(ROOT_DIR, 'views'));
+
+
 app.set('views', path.join(ROOT_DIR, 'views'));
 
 connectDB();

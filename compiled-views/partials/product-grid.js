@@ -1,0 +1,61 @@
+"use strict";
+module.exports = function anonymous(locals, escapeFn, include, rethrow
+) {
+"use strict";
+escapeFn = escapeFn || function (markup) {
+    return markup == undefined
+        ? ''
+        : String(markup)
+            .replace(_MATCH_HTML, encode_char);
+};
+var _ENCODE_HTML_RULES = {
+      "&": "&amp;"
+    , "<": "&lt;"
+    , ">": "&gt;"
+    , '"': "&#34;"
+    , "'": "&#39;"
+    }
+  , _MATCH_HTML = /[&<>'"]/g;
+function encode_char(c) {
+  return _ENCODE_HTML_RULES[c] || c;
+};
+;
+  var __output = "";
+  function __append(s) { if (s !== undefined && s !== null) __output += s }
+    ; __append("<!-- views/partials/product-grid.ejs -->\r\n")
+    ;  products.forEach(product => { 
+    ; __append("\r\n    <div class=\"col-md-6 col-lg-4 product-item\">\r\n        <div class=\"product-card\">\r\n            <div class=\"product-image\">\r\n                <img src=\"")
+    ; __append(escapeFn( product.images && product.images.length > 0 ? product.images[0].url : '/images/placeholder.jpg' ))
+    ; __append("\" \r\n                     alt=\"")
+    ; __append(escapeFn( product.name ))
+    ; __append("\" \r\n                     class=\"img-fluid\">\r\n                ")
+    ;  if (product.discountPrice) { 
+    ; __append("\r\n                    <span class=\"product-badge\">Sale</span>\r\n                ")
+    ;  } 
+    ; __append("\r\n                <div class=\"product-overlay\">\r\n                    <a href=\"/products/")
+    ; __append(escapeFn( product._id ))
+    ; __append("\" class=\"btn btn-outline-light\">Quick View</a>\r\n                </div>\r\n            </div>\r\n            <div class=\"product-info\">\r\n                <h3>\r\n                    <a href=\"/products/")
+    ; __append(escapeFn( product._id ))
+    ; __append("\" class=\"text-decoration-none text-dark\">\r\n                        ")
+    ; __append(escapeFn( product.name ))
+    ; __append("\r\n                    </a>\r\n                </h3>\r\n                <p class=\"product-description\">")
+    ; __append(escapeFn( product.description.substring(0, 80) ))
+    ; __append("...</p>\r\n                <div class=\"d-flex justify-content-between align-items-center\">\r\n                    <div>\r\n                        ")
+    ;  if (product.discountPrice) { 
+    ; __append("\r\n                            <span class=\"product-price\">₦")
+    ; __append(escapeFn( product.discountPrice.toLocaleString() ))
+    ; __append("</span>\r\n                            <span class=\"product-original-price text-muted text-decoration-line-through ms-2\">\r\n                                ₦")
+    ; __append(escapeFn( product.price.toLocaleString() ))
+    ; __append("\r\n                            </span>\r\n                        ")
+    ;  } else { 
+    ; __append("\r\n                            <span class=\"product-price\">₦")
+    ; __append(escapeFn( product.price.toLocaleString() ))
+    ; __append("</span>\r\n                        ")
+    ;  } 
+    ; __append("\r\n                    </div>\r\n                    <button class=\"btn-add-cart\" data-id=\"")
+    ; __append(escapeFn( product._id ))
+    ; __append("\">\r\n                        <i class=\"fas fa-plus me-2\"></i>Add to Cart\r\n                    </button>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n")
+    ;  }) 
+  return __output;
+
+};
