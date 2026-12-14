@@ -1,7 +1,6 @@
 "use strict";
 module.exports = function anonymous(locals, escapeFn, include, rethrow
 ) {
-"use strict";
 escapeFn = escapeFn || function (markup) {
     return markup == undefined
         ? ''
@@ -22,6 +21,7 @@ function encode_char(c) {
 ;
   var __output = "";
   function __append(s) { if (s !== undefined && s !== null) __output += s }
+  with (locals || {}) {
     ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <meta name=\"description\" content=\"")
     ; __append(escapeFn( post.excerpt ))
     ; __append("\">\r\n    <title>")
@@ -80,6 +80,7 @@ function encode_char(c) {
     ; __append("\r\n\r\n            <!-- Back to Blog -->\r\n            <div class=\"text-center mt-5\">\r\n                <a href=\"/blog\" class=\"btn btn-outline-custom\"><i class=\"fas fa-arrow-left me-2\"></i>Back to Blog</a>\r\n            </div>\r\n        </div>\r\n    </section>\r\n\r\n    ")
     ; __append( include('partials/footer') )
     ; __append("\r\n\r\n    <!-- Scripts -->\r\n    <script src=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js\"></script>\r\n    <script src=\"https://unpkg.com/aos@2.3.1/dist/aos.js\"></script>\r\n    <script src=\"/js/auth.js\"></script>\r\n    <script src=\"/js/cart.js\"></script>\r\n    \r\n    <script>\r\n        AOS.init({\r\n            duration: 800,\r\n            once: true,\r\n            offset: 100\r\n        });\r\n    </script>\r\n</body>\r\n</html>")
+  }
   return __output;
 
 };

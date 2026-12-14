@@ -44,8 +44,8 @@ function main() {
       filename: file,
       client: true,
       compileDebug: false,
-      strict: true,
-      _with: false
+      strict: false,
+      _with: true
     });
 
     const outFile = path.join(OUT_DIR, `${name}.js`);

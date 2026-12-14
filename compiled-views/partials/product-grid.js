@@ -1,7 +1,6 @@
 "use strict";
 module.exports = function anonymous(locals, escapeFn, include, rethrow
 ) {
-"use strict";
 escapeFn = escapeFn || function (markup) {
     return markup == undefined
         ? ''
@@ -22,6 +21,7 @@ function encode_char(c) {
 ;
   var __output = "";
   function __append(s) { if (s !== undefined && s !== null) __output += s }
+  with (locals || {}) {
     ; __append("<!-- views/partials/product-grid.ejs -->\r\n")
     ;  products.forEach(product => { 
     ; __append("\r\n    <div class=\"col-md-6 col-lg-4 product-item\">\r\n        <div class=\"product-card\">\r\n            <div class=\"product-image\">\r\n                <img src=\"")
@@ -56,6 +56,7 @@ function encode_char(c) {
     ; __append(escapeFn( product._id ))
     ; __append("\">\r\n                        <i class=\"fas fa-plus me-2\"></i>Add to Cart\r\n                    </button>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n")
     ;  }) 
+  }
   return __output;
 
 };

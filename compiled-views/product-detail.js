@@ -1,7 +1,6 @@
 "use strict";
 module.exports = function anonymous(locals, escapeFn, include, rethrow
 ) {
-"use strict";
 escapeFn = escapeFn || function (markup) {
     return markup == undefined
         ? ''
@@ -22,6 +21,7 @@ function encode_char(c) {
 ;
   var __output = "";
   function __append(s) { if (s !== undefined && s !== null) __output += s }
+  with (locals || {}) {
     ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <meta name=\"description\" content=\"")
     ; __append(escapeFn( product.description ))
     ; __append("\">\r\n    <title>")
@@ -190,6 +190,7 @@ function encode_char(c) {
     ; __append("';\r\n            const quantity = currentQuantity;\r\n\r\n            this.disabled = true;\r\n            const originalText = this.textContent;\r\n            this.textContent = 'Adding...';\r\n\r\n            try {\r\n                const response = await fetch('/cart/add', {\r\n                    method: 'POST',\r\n                    headers: { 'Content-Type': 'application/json' },\r\n                    credentials: 'same-origin',\r\n                    body: JSON.stringify({ productId, quantity })\r\n                });\r\n\r\n                const data = await response.json();\r\n\r\n                if (data.success) {\r\n                    this.textContent = '✓ Added to Cart';\r\n                    \r\n                    // Update cart badge\r\n                    const cartBadge = document.querySelector('.cart-count, .cart-badge, [data-cart-count]');\r\n                    if (cartBadge && data.cartItemCount !== undefined) {\r\n                        cartBadge.textContent = data.cartItemCount;\r\n                    }\r\n\r\n                    setTimeout(() => {\r\n                        this.textContent = originalText;\r\n                        this.disabled = false;\r\n                    }, 2000);\r\n                } else {\r\n                    alert(data.message || 'Could not add to cart');\r\n                    this.textContent = originalText;\r\n                    this.disabled = false;\r\n                }\r\n            } catch (err) {\r\n                console.error('Error:', err);\r\n                alert('Error adding to cart');\r\n                this.textContent = originalText;\r\n                this.disabled = false;\r\n            }\r\n        });\r\n\r\n        // Buy Now\r\n        document.getElementById('buyNowBtn')?.addEventListener('click', async function() {\r\n            const productId = '")
     ; __append(escapeFn( product._id ))
     ; __append("';\r\n            const quantity = currentQuantity;\r\n\r\n            this.disabled = true;\r\n            this.textContent = 'Processing...';\r\n\r\n            try {\r\n                const response = await fetch('/cart/add', {\r\n                    method: 'POST',\r\n                    headers: { 'Content-Type': 'application/json' },\r\n                    credentials: 'same-origin',\r\n                    body: JSON.stringify({ productId, quantity })\r\n                });\r\n\r\n                const data = await response.json();\r\n\r\n                if (data.success) {\r\n                    window.location.href = '/checkout';\r\n                } else {\r\n                    alert(data.message || 'Could not proceed to checkout');\r\n                    this.disabled = false;\r\n                    this.textContent = 'Buy It Now';\r\n                }\r\n            } catch (err) {\r\n                console.error('Error:', err);\r\n                alert('Error processing request');\r\n                this.disabled = false;\r\n                this.textContent = 'Buy It Now';\r\n            }\r\n        });\r\n    </script>\r\n</body>\r\n</html>")
+  }
   return __output;
 
 };

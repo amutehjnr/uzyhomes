@@ -1,7 +1,6 @@
 "use strict";
 module.exports = function anonymous(locals, escapeFn, include, rethrow
 ) {
-"use strict";
 escapeFn = escapeFn || function (markup) {
     return markup == undefined
         ? ''
@@ -22,6 +21,7 @@ function encode_char(c) {
 ;
   var __output = "";
   function __append(s) { if (s !== undefined && s !== null) __output += s }
+  with (locals || {}) {
     ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>")
     ; __append(escapeFn( title ))
     ; __append(" — UZYHOMES Admin</title>\n    \n    <!-- Bootstrap 5 -->\n    <link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css\" rel=\"stylesheet\">\n    \n    <!-- Font Awesome -->\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css\">\n    \n    <!-- Chart.js -->\n    <script src=\"https://cdn.jsdelivr.net/npm/chart.js\"></script>\n    \n    <!-- Custom Admin CSS -->\n    <link rel=\"stylesheet\" href=\"/css/admin.css\">\n</head>\n<body class=\"admin-panel\" data-page=\"dashboard\">\n    ")
@@ -113,6 +113,7 @@ function encode_char(c) {
     ; __append(";\n        \n        const revenueLabels = monthlyData.map(d => {\n            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];\n            return months[d._id.month - 1] + ' ' + d._id.year;\n        });\n        \n        new Chart(revenueCtx, {\n            type: 'line',\n            data: {\n                labels: revenueLabels,\n                datasets: [{\n                    label: 'Revenue (₦)',\n                    data: monthlyData.map(d => d.revenue),\n                    borderColor: '#0d6efd',\n                    backgroundColor: 'rgba(13, 110, 253, 0.1)',\n                    tension: 0.4,\n                    fill: true\n                }]\n            },\n            options: {\n                responsive: true,\n                maintainAspectRatio: true,\n                plugins: {\n                    legend: {\n                        display: false\n                    }\n                },\n                scales: {\n                    y: {\n                        beginAtZero: true,\n                        ticks: {\n                            callback: function(value) {\n                                return '₦' + value.toLocaleString();\n                            }\n                        }\n                    }\n                }\n            }\n        });\n\n        // Orders Status Chart\n        const ordersCtx = document.getElementById('ordersChart').getContext('2d');\n        const statusData = ")
     ; __append( JSON.stringify(ordersByStatus) )
     ; __append(";\n        \n        new Chart(ordersCtx, {\n            type: 'doughnut',\n            data: {\n                labels: statusData.map(d => d._id),\n                datasets: [{\n                    data: statusData.map(d => d.count),\n                    backgroundColor: [\n                        '#28a745',\n                        '#17a2b8',\n                        '#ffc107',\n                        '#dc3545',\n                        '#6c757d'\n                    ]\n                }]\n            },\n            options: {\n                responsive: true,\n                maintainAspectRatio: true,\n                plugins: {\n                    legend: {\n                        position: 'bottom'\n                    }\n                }\n            }\n        });\n    </script>\n</body>\n</html>")
+  }
   return __output;
 
 };

@@ -1,7 +1,6 @@
 "use strict";
 module.exports = function anonymous(locals, escapeFn, include, rethrow
 ) {
-"use strict";
 escapeFn = escapeFn || function (markup) {
     return markup == undefined
         ? ''
@@ -22,6 +21,7 @@ function encode_char(c) {
 ;
   var __output = "";
   function __append(s) { if (s !== undefined && s !== null) __output += s }
+  with (locals || {}) {
     ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <title>Error — UZYHOMES</title>\r\n    \r\n    <!-- Bootstrap 5 -->\r\n    <link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css\" rel=\"stylesheet\">\r\n    \r\n    <!-- Google Fonts -->\r\n    <link href=\"https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap\" rel=\"stylesheet\">\r\n    \r\n    <!-- Font Awesome -->\r\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css\">\r\n    \r\n    <!-- Custom CSS -->\r\n    <link rel=\"stylesheet\" href=\"/css/style.css\">\r\n</head>\r\n<body class=\"quiet-luxury\">\r\n    ")
     ; __append( include('partials/header') )
     ; __append("\r\n    \r\n    <section class=\"section-py\">\r\n        <div class=\"container\">\r\n            <div class=\"row justify-content-center\">\r\n                <div class=\"col-lg-6 text-center\">\r\n                    <div class=\"mb-4\">\r\n                        <i class=\"fas fa-exclamation-circle fa-4x text-muted\"></i>\r\n                    </div>\r\n                    <h1 class=\"display-5 mb-3\" style=\"font-weight: 300;\">Something Went Wrong</h1>\r\n                    <p class=\"lead text-muted mb-4\">\r\n                        ")
@@ -29,6 +29,7 @@ function encode_char(c) {
     ; __append("\r\n                    </p>\r\n                    <div class=\"d-flex gap-3 justify-content-center\">\r\n                        <a href=\"javascript:history.back()\" class=\"btn btn-outline-dark\">\r\n                            <i class=\"fas fa-arrow-left me-2\"></i>Go Back\r\n                        </a>\r\n                        <a href=\"/\" class=\"btn btn-dark\">\r\n                            <i class=\"fas fa-home me-2\"></i>Home\r\n                        </a>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </section>\r\n    \r\n    ")
     ; __append( include('partials/footer') )
     ; __append("\r\n    \r\n    <!-- Bootstrap JS -->\r\n    <script src=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js\"></script>\r\n</body>\r\n</html>")
+  }
   return __output;
 
 };
