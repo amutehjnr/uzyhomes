@@ -256,21 +256,39 @@ app.get('/health', (req, res) => res.json({ status: 'OK', timestamp: new Date(),
 app.use((req, res) => res.status(404).render('404'));
 app.use(globalErrorHandler);
 
-const server = app.listen(PORT, '0.0.0.0', () => {
-  logger.info(`🚀 UZYHOMES Backend Server`);
-  logger.info(`✅ Running on 0.0.0.0:${PORT}`);
-  logger.info(`🌍 Environment: ${process.env.NODE_ENV || 'development'}`);
-  logger.info(`📦 Database: MongoDB`);
-});
+// const server = app.listen(PORT, '0.0.0.0', () => {
+//   logger.info(`🚀 UZYHOMES Backend Server`);
+//   logger.info(`✅ Running on 0.0.0.0:${PORT}`);
+//   logger.info(`🌍 Environment: ${process.env.NODE_ENV || 'development'}`);
+//   logger.info(`📦 Database: MongoDB`);
+// });
 
-process.on('unhandledRejection', (err) => {
-  logger.error(`❌ Unhandled Rejection: ${err.message}`);
-  server.close(() => process.exit(1));
-});
+// process.on('unhandledRejection', (err) => {
+//   logger.error(`❌ Unhandled Rejection: ${err.message}`);
+//   server.close(() => process.exit(1));
+// });
 
-process.on('uncaughtException', (err) => {
-  logger.error(`❌ Uncaught Exception: ${err.message}`);
-  process.exit(1);
-});
+// process.on('uncaughtException', (err) => {
+//   logger.error(`❌ Uncaught Exception: ${err.message}`);
+//   process.exit(1);
+// });
+
+// module.exports = app;
+
+if (require.main === module) {
+  const server = app.listen(PORT, '0.0.0.0', () => {
+    logger.info(`Server running on port ${PORT}`);
+  });
+
+  process.on('unhandledRejection', (error) => {
+    logger.error(`Unhandled Rejection: ${error.message}`);
+    server.close(() => process.exit(1));
+  });
+
+  process.on('uncaughtException', (error) => {
+    logger.error(`Uncaught Exception: ${error.message}`);
+    process.exit(1);
+  });
+}
 
 module.exports = app;
