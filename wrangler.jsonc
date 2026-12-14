@@ -6,7 +6,8 @@
   "compatibility_date": "2026-12-14",
   "compatibility_flags": [
     "nodejs_compat",
-    "nodejs_compat_populate_process_env"
+    "nodejs_compat_populate_process_env",
+    "allow_eval_during_startup"
   ],
   "find_additional_modules": true,
   "rules": [
