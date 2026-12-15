@@ -31,6 +31,8 @@ user = __locals.user,
   success = __locals.success,
   title = __locals.title,
   body = __locals.body,
+  message = __locals.message,
+  currentPage = __locals.currentPage,
   total = __locals.total,
   page = __locals.page,
   pages = __locals.pages,
@@ -79,7 +81,12 @@ user = __locals.user,
   sideboardsCount = __locals.sideboardsCount,
   bookshelvesCount = __locals.bookshelvesCount,
   pagination = __locals.pagination,
-  filters = __locals.filters;
+  filters = __locals.filters,
+  featuredPost = __locals.featuredPost,
+  popularPosts = __locals.popularPosts,
+  relatedPosts = __locals.relatedPosts,
+  tags = __locals.tags,
+  tag = __locals.tag;
     ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Users — UZYHOMES Admin</title>\n  <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css\">\n  <link rel=\"stylesheet\" href=\"/css/admin.css\">\n</head>\n<body data-page=\"users\">\n\n<!-- FIXED: Added missing closing ")
     ; __append(" tag -->\n")
     ; __append( include('./partials/sidebar', { currentPage: 'users', user: user }) )

@@ -31,6 +31,8 @@ user = __locals.user,
   success = __locals.success,
   title = __locals.title,
   body = __locals.body,
+  message = __locals.message,
+  currentPage = __locals.currentPage,
   total = __locals.total,
   page = __locals.page,
   pages = __locals.pages,
@@ -79,7 +81,12 @@ user = __locals.user,
   sideboardsCount = __locals.sideboardsCount,
   bookshelvesCount = __locals.bookshelvesCount,
   pagination = __locals.pagination,
-  filters = __locals.filters;
+  filters = __locals.filters,
+  featuredPost = __locals.featuredPost,
+  popularPosts = __locals.popularPosts,
+  relatedPosts = __locals.relatedPosts,
+  tags = __locals.tags,
+  tag = __locals.tag;
     ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <title>Contact Messages — UZYHOMES Admin</title>\r\n    \r\n    <!-- Bootstrap 5 -->\r\n    <link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css\" rel=\"stylesheet\">\r\n    \r\n    <!-- Font Awesome -->\r\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css\">\r\n    \r\n    <!-- Google Fonts -->\r\n    <link href=\"https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap\" rel=\"stylesheet\">\r\n    \r\n    <!-- Custom Admin CSS -->\r\n    <link rel=\"stylesheet\" href=\"/css/admin.css\">\r\n    \r\n    <style>\r\n        /* Messages Table Styles */\r\n        .message-item {\r\n            cursor: pointer;\r\n            transition: background 0.2s;\r\n        }\r\n        .message-item:hover {\r\n            background: rgba(0,0,0,0.02);\r\n        }\r\n        .message-item.unread {\r\n            background: #f8f9ff;\r\n            font-weight: 500;\r\n        }\r\n        .message-item.unread .message-subject {\r\n            font-weight: 600;\r\n        }\r\n        .status-badge {\r\n            padding: 4px 12px;\r\n            border-radius: 30px;\r\n            font-size: 0.75rem;\r\n            font-weight: 500;\r\n        }\r\n        .status-new { background: #e3f2fd; color: #0d47a1; }\r\n        .status-read { background: #f5f5f5; color: #616161; }\r\n        .status-replied { background: #e8f5e9; color: #1b5e20; }\r\n        .status-archived { background: #fafafa; color: #9e9e9e; }\r\n        \r\n        /* Message Detail Modal */\r\n        .message-detail-label {\r\n            font-size: 0.8rem;\r\n            color: #6c757d;\r\n            margin-bottom: 4px;\r\n        }\r\n        .message-detail-value {\r\n            background: #f8f9fa;\r\n            padding: 12px;\r\n            border-radius: 8px;\r\n            margin-bottom: 16px;\r\n            word-break: break-word;\r\n        }\r\n        .message-detail-value pre {\r\n            margin: 0;\r\n            font-family: inherit;\r\n            white-space: pre-wrap;\r\n        }\r\n        \r\n        /* Service Tags */\r\n        .service-tag {\r\n            display: inline-block;\r\n            padding: 2px 10px;\r\n            border-radius: 30px;\r\n            font-size: 0.7rem;\r\n            font-weight: 500;\r\n            text-transform: capitalize;\r\n        }\r\n        .service-interior-design { background: #e8eaf6; color: #283593; }\r\n        .service-bedding { background: #fce4ec; color: #880e4f; }\r\n        .service-decor { background: #f3e5f5; color: #4a148c; }\r\n        .service-styling { background: #e0f2f1; color: #00695c; }\r\n        .service-collaboration { background: #fff3e0; color: #bf360c; }\r\n        .service-other { background: #eeeeee; color: #616161; }\r\n        \r\n        /* Quick Reply */\r\n        .quick-reply {\r\n            border-top: 1px solid #e0e0e0;\r\n            padding-top: 20px;\r\n            margin-top: 20px;\r\n        }\r\n    </style>\r\n</head>\r\n<body class=\"admin-panel\" data-page=\"contacts\">\r\n\r\n    ")
     ; __append( include('partials/header') )
     ; __append("\r\n    \r\n    <div class=\"admin-wrapper\">\r\n        ")

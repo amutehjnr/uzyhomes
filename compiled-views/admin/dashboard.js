@@ -31,6 +31,8 @@ user = __locals.user,
   success = __locals.success,
   title = __locals.title,
   body = __locals.body,
+  message = __locals.message,
+  currentPage = __locals.currentPage,
   total = __locals.total,
   page = __locals.page,
   pages = __locals.pages,
@@ -79,7 +81,12 @@ user = __locals.user,
   sideboardsCount = __locals.sideboardsCount,
   bookshelvesCount = __locals.bookshelvesCount,
   pagination = __locals.pagination,
-  filters = __locals.filters;
+  filters = __locals.filters,
+  featuredPost = __locals.featuredPost,
+  popularPosts = __locals.popularPosts,
+  relatedPosts = __locals.relatedPosts,
+  tags = __locals.tags,
+  tag = __locals.tag;
     ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>")
     ; __append(escapeFn( title ))
     ; __append(" — UZYHOMES Admin</title>\n    \n    <!-- Bootstrap 5 -->\n    <link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css\" rel=\"stylesheet\">\n    \n    <!-- Font Awesome -->\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css\">\n    \n    <!-- Chart.js -->\n    <script src=\"https://cdn.jsdelivr.net/npm/chart.js\"></script>\n    \n    <!-- Custom Admin CSS -->\n    <link rel=\"stylesheet\" href=\"/css/admin.css\">\n</head>\n<body class=\"admin-panel\" data-page=\"dashboard\">\n    ")

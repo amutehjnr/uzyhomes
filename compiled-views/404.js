@@ -31,6 +31,8 @@ user = __locals.user,
   success = __locals.success,
   title = __locals.title,
   body = __locals.body,
+  message = __locals.message,
+  currentPage = __locals.currentPage,
   total = __locals.total,
   page = __locals.page,
   pages = __locals.pages,
@@ -79,7 +81,12 @@ user = __locals.user,
   sideboardsCount = __locals.sideboardsCount,
   bookshelvesCount = __locals.bookshelvesCount,
   pagination = __locals.pagination,
-  filters = __locals.filters;
+  filters = __locals.filters,
+  featuredPost = __locals.featuredPost,
+  popularPosts = __locals.popularPosts,
+  relatedPosts = __locals.relatedPosts,
+  tags = __locals.tags,
+  tag = __locals.tag;
     ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <title>Page Not Found — UZYHOMES</title>\r\n    \r\n    <!-- Bootstrap 5 -->\r\n    <link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css\" rel=\"stylesheet\">\r\n    \r\n    <!-- Google Fonts -->\r\n    <link href=\"https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap\" rel=\"stylesheet\">\r\n    \r\n    <!-- Font Awesome -->\r\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css\">\r\n    \r\n    <!-- Custom CSS -->\r\n    <link rel=\"stylesheet\" href=\"/css/style.css\">\r\n</head>\r\n<body class=\"quiet-luxury\">\r\n    ")
     ; __append( include('partials/header') )
     ; __append("\r\n    \r\n    <section class=\"section-py\">\r\n        <div class=\"container\">\r\n            <div class=\"row justify-content-center\">\r\n                <div class=\"col-lg-6 text-center\">\r\n                    <div class=\"mb-4\">\r\n                        <i class=\"fas fa-map-signs fa-4x text-muted\"></i>\r\n                    </div>\r\n                    <h1 class=\"display-1 mb-3\" style=\"font-weight: 300;\">404</h1>\r\n                    <h2 class=\"h4 mb-3\">Page Not Found</h2>\r\n                    <p class=\"lead text-muted mb-4\">\r\n                        ")

@@ -21,6 +21,8 @@ const DESTRUCTURED_LOCALS = [
   'success',
   'title',
   'body',
+  'message',
+  'currentPage',
 
   // search / lists
   'total',
@@ -83,7 +85,14 @@ const DESTRUCTURED_LOCALS = [
 
   // pagination / filters
   'pagination',
-  'filters'
+  'filters',
+
+  // blog
+  'featuredPost',
+  'popularPosts',
+  'relatedPosts',
+  'tags',
+  'tag'
 ];
 
 function walk(dir, files = []) {

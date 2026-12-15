@@ -31,6 +31,8 @@ user = __locals.user,
   success = __locals.success,
   title = __locals.title,
   body = __locals.body,
+  message = __locals.message,
+  currentPage = __locals.currentPage,
   total = __locals.total,
   page = __locals.page,
   pages = __locals.pages,
@@ -79,7 +81,12 @@ user = __locals.user,
   sideboardsCount = __locals.sideboardsCount,
   bookshelvesCount = __locals.bookshelvesCount,
   pagination = __locals.pagination,
-  filters = __locals.filters;
+  filters = __locals.filters,
+  featuredPost = __locals.featuredPost,
+  popularPosts = __locals.popularPosts,
+  relatedPosts = __locals.relatedPosts,
+  tags = __locals.tags,
+  tag = __locals.tag;
     ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <title>")
     ; __append(escapeFn( title ))
     ; __append("</title>\r\n    \r\n    <!-- Bootstrap 5 -->\r\n    <link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css\" rel=\"stylesheet\">\r\n    \r\n    <!-- Google Fonts -->\r\n    <link href=\"https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap\" rel=\"stylesheet\">\r\n    \r\n    <!-- Font Awesome -->\r\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css\">\r\n    \r\n    <!-- Custom CSS -->\r\n    <link rel=\"stylesheet\" href=\"/css/style.css\">\r\n    \r\n    <style>\r\n        .unsubscribe-container {\r\n            min-height: 70vh;\r\n            display: flex;\r\n            align-items: center;\r\n            justify-content: center;\r\n            padding: 2rem;\r\n        }\r\n        .unsubscribe-card {\r\n            background: white;\r\n            border-radius: 12px;\r\n            padding: 3rem;\r\n            text-align: center;\r\n            box-shadow: 0 4px 12px rgba(0,0,0,0.1);\r\n            max-width: 500px;\r\n        }\r\n        .unsubscribe-icon {\r\n            font-size: 4rem;\r\n            color: #1a1a1a;\r\n            margin-bottom: 1.5rem;\r\n        }\r\n        .unsubscribe-title {\r\n            font-size: 2rem;\r\n            margin-bottom: 1rem;\r\n        }\r\n        .unsubscribe-message {\r\n            color: #6c757d;\r\n            margin-bottom: 2rem;\r\n        }\r\n        .btn-resubscribe {\r\n            margin-top: 1rem;\r\n        }\r\n    </style>\r\n</head>\r\n<body>\r\n    ")

@@ -31,6 +31,8 @@ user = __locals.user,
   success = __locals.success,
   title = __locals.title,
   body = __locals.body,
+  message = __locals.message,
+  currentPage = __locals.currentPage,
   total = __locals.total,
   page = __locals.page,
   pages = __locals.pages,
@@ -79,7 +81,12 @@ user = __locals.user,
   sideboardsCount = __locals.sideboardsCount,
   bookshelvesCount = __locals.bookshelvesCount,
   pagination = __locals.pagination,
-  filters = __locals.filters;
+  filters = __locals.filters,
+  featuredPost = __locals.featuredPost,
+  popularPosts = __locals.popularPosts,
+  relatedPosts = __locals.relatedPosts,
+  tags = __locals.tags,
+  tag = __locals.tag;
     ; __append("<aside class=\"admin-sidebar\" id=\"adminSidebar\">\r\n    <div class=\"sidebar-header\">\r\n        <div class=\"sidebar-brand\">UZYHOMES <span>Admin</span></div>\r\n    </div>\r\n    \r\n    ")
     ;  if (user) { 
     ; __append("\r\n    <div class=\"sidebar-user\">\r\n        <div class=\"sidebar-avatar\">\r\n            ")
