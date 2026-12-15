@@ -11,7 +11,7 @@ const session = require('express-session');
 const cookieParser = require('cookie-parser');
 require('dotenv').config();
 const flash = require('connect-flash');
-const { MongoStore } = require('connect-mongo');
+const MongoStore = require('connect-mongo')(session);
 
 const connectDB = require('./config/database');
 
@@ -34,23 +34,15 @@ const addressController = require('./controllers/addressController');
 const productController = require('./controllers/productController');
 const searchRoutes = require('./routes/searchRoutes');
 
-
 const { authenticateToken } = require('./middleware/auth');
 const { globalErrorHandler } = require('./middleware/errorHandler');
 const logger = require('./config/logger');
-const precompiledEngine = require('./config/ejsPrecompiledEngine');
 
 const app = express();
-
 const PORT = process.env.PORT || 5000;
 
-const ROOT_DIR = process.cwd();
-app.engine('ejs', precompiledEngine);
 app.set('view engine', 'ejs');
-app.set('views', path.join(ROOT_DIR, 'views'));
-
-
-app.set('views', path.join(ROOT_DIR, 'views'));
+app.set('views', path.join(__dirname, 'views'));
 
 connectDB();
 
@@ -80,8 +72,8 @@ app.use(session({
   resave: false,
   saveUninitialized: false,
 
-  store: MongoStore.create({
-    mongoUrl: process.env.MONGODB_URI,
+  store: new MongoStore({
+    url: process.env.MONGODB_URI,
     ttl: 7 * 24 * 60 * 60
   }),
 
@@ -94,65 +86,11 @@ app.use(session({
 }));
 
 app.use(cors({ origin: true, credentials: true }));
+app.use(compression());
 app.use(morgan('combined', { stream: { write: (message) => logger.info(message.trim()) } }));
 app.use(flash());
 
-// Cloudflare-compatible rate-limit store (no setInterval)
-const rateLimitStore = {
-  hits: new Map(),
-  windowMs: 15 * 60 * 1000,
-
-  init(options) {
-    this.windowMs = options.windowMs;
-  },
-
-  increment(key) {
-    const now = Date.now();
-    let record = this.hits.get(key);
-
-    if (!record || record.resetTime <= now) {
-      record = {
-        totalHits: 0,
-        resetTime: now + this.windowMs
-      };
-    }
-
-    record.totalHits += 1;
-    this.hits.set(key, record);
-
-    return {
-      totalHits: record.totalHits,
-      resetTime: new Date(record.resetTime)
-    };
-  },
-
-  decrement(key) {
-    const record = this.hits.get(key);
-    if (!record) return;
-
-    record.totalHits -= 1;
-
-    if (record.totalHits <= 0) {
-      this.hits.delete(key);
-    }
-  },
-
-  resetKey(key) {
-    this.hits.delete(key);
-  },
-
-  resetAll() {
-    this.hits.clear();
-  }
-};
-
-const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 100,
-  message: 'Too many requests from this IP, please try again later',
-  store: rateLimitStore
-});
-
+const limiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 100, message: 'Too many requests from this IP, please try again later' });
 app.use('/api/', limiter);
 
 // Webhooks MUST be before JSON parsing
@@ -161,8 +99,8 @@ app.use('/webhook', webhookRoutes);
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use(mongoSanitize());
-app.use(express.static(path.join(ROOT_DIR, 'public')));
-app.use('/uploads', express.static(path.join(ROOT_DIR, 'public/uploads')));
+app.use(express.static(path.join(__dirname, 'public')));
+app.use('/uploads', express.static(path.join(__dirname, 'public/uploads')));
 
 app.use(authenticateToken);
 
@@ -318,34 +256,21 @@ app.get('/health', (req, res) => res.json({ status: 'OK', timestamp: new Date(),
 app.use((req, res) => res.status(404).render('404'));
 app.use(globalErrorHandler);
 
-// const server = app.listen(PORT, '0.0.0.0', () => {
-//   logger.info(`🚀 UZYHOMES Backend Server`);
-//   logger.info(`✅ Running on 0.0.0.0:${PORT}`);
-//   logger.info(`🌍 Environment: ${process.env.NODE_ENV || 'development'}`);
-//   logger.info(`📦 Database: MongoDB`);
-// });
+const server = app.listen(PORT, '0.0.0.0', () => {
+  logger.info(`🚀 UZYHOMES Backend Server`);
+  logger.info(`✅ Running on 0.0.0.0:${PORT}`);
+  logger.info(`🌍 Environment: ${process.env.NODE_ENV || 'development'}`);
+  logger.info(`📦 Database: MongoDB`);
+});
 
-// process.on('unhandledRejection', (err) => {
-//   logger.error(`❌ Unhandled Rejection: ${err.message}`);
-//   server.close(() => process.exit(1));
-// });
+process.on('unhandledRejection', (err) => {
+  logger.error(`❌ Unhandled Rejection: ${err.message}`);
+  server.close(() => process.exit(1));
+});
 
-// process.on('uncaughtException', (err) => {
-//   logger.error(`❌ Uncaught Exception: ${err.message}`);
-//   process.exit(1);
-// });
-
-// module.exports = app;
-
-if (require.main === module) {
-  const connectDB = require('./config/database');
-  const PORT = process.env.PORT || 3000;
-
-  connectDB().then(() => {
-    app.listen(PORT, () => {
-      console.log(`Server running on port ${PORT}`);
-    });
-  });
-}
+process.on('uncaughtException', (err) => {
+  logger.error(`❌ Uncaught Exception: ${err.message}`);
+  process.exit(1);
+});
 
 module.exports = app;
