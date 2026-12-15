@@ -61,7 +61,25 @@ user = __locals.user,
   stats = __locals.stats,
   admin = __locals.admin,
   filename = __locals.filename,
-  path = __locals.path;
+  path = __locals.path,
+  sheetsCount = __locals.sheetsCount,
+  duvetCount = __locals.duvetCount,
+  pillowsCount = __locals.pillowsCount,
+  towelsCount = __locals.towelsCount,
+  throwsCount = __locals.throwsCount,
+  robesCount = __locals.robesCount,
+  wallArtCount = __locals.wallArtCount,
+  vasesCount = __locals.vasesCount,
+  bowlsTraysCount = __locals.bowlsTraysCount,
+  booksObjectsCount = __locals.booksObjectsCount,
+  accessoriesCount = __locals.accessoriesCount,
+  sofasCount = __locals.sofasCount,
+  armchairsCount = __locals.armchairsCount,
+  coffeeTablesCount = __locals.coffeeTablesCount,
+  sideboardsCount = __locals.sideboardsCount,
+  bookshelvesCount = __locals.bookshelvesCount,
+  pagination = __locals.pagination,
+  filters = __locals.filters;
     ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <title>Newsletter Subscribers — UZYHOMES Admin</title>\r\n    \r\n    <!-- Bootstrap 5 -->\r\n    <link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css\" rel=\"stylesheet\">\r\n    \r\n    <!-- Font Awesome -->\r\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css\">\r\n    \r\n    <!-- Google Fonts -->\r\n    <link href=\"https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap\" rel=\"stylesheet\">\r\n    \r\n    <!-- Custom Admin CSS -->\r\n    <link rel=\"stylesheet\" href=\"/css/admin.css\">\r\n    \r\n    <style>\r\n        .subscriber-status {\r\n            padding: 4px 12px;\r\n            border-radius: 30px;\r\n            font-size: 0.75rem;\r\n            font-weight: 500;\r\n        }\r\n        .status-active { background: #e8f5e9; color: #1b5e20; }\r\n        .status-unsubscribed { background: #ffebee; color: #b71c1c; }\r\n        .status-bounced { background: #fff3e0; color: #bf360c; }\r\n        \r\n        .source-tag {\r\n            display: inline-block;\r\n            padding: 2px 10px;\r\n            border-radius: 30px;\r\n            font-size: 0.7rem;\r\n            font-weight: 500;\r\n            background: #f5f5f5;\r\n            color: #616161;\r\n        }\r\n        \r\n        .export-btn {\r\n            margin-left: 10px;\r\n        }\r\n        \r\n        .stats-card {\r\n            cursor: pointer;\r\n            transition: all 0.2s;\r\n        }\r\n        .stats-card:hover {\r\n            transform: translateY(-2px);\r\n            box-shadow: 0 4px 12px rgba(0,0,0,0.1);\r\n        }\r\n    </style>\r\n</head>\r\n<body class=\"admin-panel\" data-page=\"subscribers\">\r\n\r\n    ")
     ; __append( include('partials/header') )
     ; __append("\r\n    \r\n    <div class=\"admin-wrapper\">\r\n        ")

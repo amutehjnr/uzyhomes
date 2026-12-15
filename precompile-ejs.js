@@ -57,7 +57,33 @@ const DESTRUCTURED_LOCALS = [
   'stats',
   'admin',
   'filename',
-  'path'
+  'path',
+
+  // category page counts (bedding)
+  'sheetsCount',
+  'duvetCount',
+  'pillowsCount',
+  'towelsCount',
+  'throwsCount',
+  'robesCount',
+
+  // category page counts (decor)
+  'wallArtCount',
+  'vasesCount',
+  'bowlsTraysCount',
+  'booksObjectsCount',
+  'accessoriesCount',
+
+  // category page counts (furniture)
+  'sofasCount',
+  'armchairsCount',
+  'coffeeTablesCount',
+  'sideboardsCount',
+  'bookshelvesCount',
+
+  // pagination / filters
+  'pagination',
+  'filters'
 ];
 
 function walk(dir, files = []) {

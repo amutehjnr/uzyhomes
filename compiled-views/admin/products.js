@@ -61,7 +61,25 @@ user = __locals.user,
   stats = __locals.stats,
   admin = __locals.admin,
   filename = __locals.filename,
-  path = __locals.path;
+  path = __locals.path,
+  sheetsCount = __locals.sheetsCount,
+  duvetCount = __locals.duvetCount,
+  pillowsCount = __locals.pillowsCount,
+  towelsCount = __locals.towelsCount,
+  throwsCount = __locals.throwsCount,
+  robesCount = __locals.robesCount,
+  wallArtCount = __locals.wallArtCount,
+  vasesCount = __locals.vasesCount,
+  bowlsTraysCount = __locals.bowlsTraysCount,
+  booksObjectsCount = __locals.booksObjectsCount,
+  accessoriesCount = __locals.accessoriesCount,
+  sofasCount = __locals.sofasCount,
+  armchairsCount = __locals.armchairsCount,
+  coffeeTablesCount = __locals.coffeeTablesCount,
+  sideboardsCount = __locals.sideboardsCount,
+  bookshelvesCount = __locals.bookshelvesCount,
+  pagination = __locals.pagination,
+  filters = __locals.filters;
     ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Products — UZYHOMES Admin</title>\n  <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css\">\n  <link rel=\"stylesheet\" href=\"/css/admin.css\">\n  <style>\n    .image-upload-area {\n      border: 2px dashed var(--border, #e0dbd5);\n      border-radius: 8px;\n      padding: 20px;\n      text-align: center;\n      cursor: pointer;\n      transition: all 0.3s ease;\n      background: var(--bg-light, #faf9f7);\n      position: relative;\n    }\n    .image-upload-area:hover {\n      border-color: var(--accent, #A68A6F);\n      background: rgba(166, 138, 111, 0.04);\n    }\n    .image-upload-area input[type=\"file\"] {\n      position: absolute;\n      inset: 0;\n      opacity: 0;\n      cursor: pointer;\n      width: 100%;\n      height: 100%;\n    }\n    .image-upload-area i {\n      font-size: 2rem;\n      color: var(--accent, #A68A6F);\n      margin-bottom: 8px;\n      display: block;\n    }\n    .image-upload-area p {\n      margin: 0;\n      font-size: 0.85rem;\n      color: var(--text-secondary, #777);\n    }\n    .image-preview-grid {\n      display: grid;\n      grid-template-columns: repeat(4, 1fr);\n      gap: 8px;\n      margin-top: 12px;\n    }\n    .preview-thumb {\n      position: relative;\n      aspect-ratio: 1/1;\n      border-radius: 6px;\n      overflow: hidden;\n      border: 1px solid var(--border, #e0dbd5);\n    }\n    .preview-thumb img {\n      width: 100%;\n      height: 100%;\n      object-fit: cover;\n    }\n    .preview-thumb .remove-img {\n      position: absolute;\n      top: 4px;\n      right: 4px;\n      width: 20px;\n      height: 20px;\n      background: rgba(220,53,69,0.9);\n      border: none;\n      border-radius: 50%;\n      color: white;\n      font-size: 10px;\n      cursor: pointer;\n      display: flex;\n      align-items: center;\n      justify-content: center;\n    }\n    .existing-images-grid {\n      display: grid;\n      grid-template-columns: repeat(4, 1fr);\n      gap: 8px;\n      margin-bottom: 12px;\n    }\n    .existing-thumb {\n      position: relative;\n      aspect-ratio: 1/1;\n      border-radius: 6px;\n      overflow: hidden;\n      border: 1px solid var(--border, #e0dbd5);\n    }\n    .existing-thumb img {\n      width: 100%;\n      height: 100%;\n      object-fit: cover;\n    }\n    .existing-thumb .remove-existing {\n      position: absolute;\n      top: 4px;\n      right: 4px;\n      width: 20px;\n      height: 20px;\n      background: rgba(220,53,69,0.9);\n      border: none;\n      border-radius: 50%;\n      color: white;\n      font-size: 10px;\n      cursor: pointer;\n      display: flex;\n      align-items: center;\n      justify-content: center;\n    }\n    .form-hint {\n      font-size: 0.78rem;\n      color: var(--text-secondary, #777);\n      margin-top: 4px;\n    }\n  </style>\n</head>\n<body data-page=\"products\">\n\n")
     ; __append( include('./partials/sidebar', { currentPage: 'products', user: user }) )
     ; __append("\n\n<div class=\"admin-main\">\n  ")

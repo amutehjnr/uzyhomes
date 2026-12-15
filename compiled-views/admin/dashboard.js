@@ -61,7 +61,25 @@ user = __locals.user,
   stats = __locals.stats,
   admin = __locals.admin,
   filename = __locals.filename,
-  path = __locals.path;
+  path = __locals.path,
+  sheetsCount = __locals.sheetsCount,
+  duvetCount = __locals.duvetCount,
+  pillowsCount = __locals.pillowsCount,
+  towelsCount = __locals.towelsCount,
+  throwsCount = __locals.throwsCount,
+  robesCount = __locals.robesCount,
+  wallArtCount = __locals.wallArtCount,
+  vasesCount = __locals.vasesCount,
+  bowlsTraysCount = __locals.bowlsTraysCount,
+  booksObjectsCount = __locals.booksObjectsCount,
+  accessoriesCount = __locals.accessoriesCount,
+  sofasCount = __locals.sofasCount,
+  armchairsCount = __locals.armchairsCount,
+  coffeeTablesCount = __locals.coffeeTablesCount,
+  sideboardsCount = __locals.sideboardsCount,
+  bookshelvesCount = __locals.bookshelvesCount,
+  pagination = __locals.pagination,
+  filters = __locals.filters;
     ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>")
     ; __append(escapeFn( title ))
     ; __append(" — UZYHOMES Admin</title>\n    \n    <!-- Bootstrap 5 -->\n    <link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css\" rel=\"stylesheet\">\n    \n    <!-- Font Awesome -->\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css\">\n    \n    <!-- Chart.js -->\n    <script src=\"https://cdn.jsdelivr.net/npm/chart.js\"></script>\n    \n    <!-- Custom Admin CSS -->\n    <link rel=\"stylesheet\" href=\"/css/admin.css\">\n</head>\n<body class=\"admin-panel\" data-page=\"dashboard\">\n    ")

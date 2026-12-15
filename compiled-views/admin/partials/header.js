@@ -61,7 +61,25 @@ user = __locals.user,
   stats = __locals.stats,
   admin = __locals.admin,
   filename = __locals.filename,
-  path = __locals.path;
+  path = __locals.path,
+  sheetsCount = __locals.sheetsCount,
+  duvetCount = __locals.duvetCount,
+  pillowsCount = __locals.pillowsCount,
+  towelsCount = __locals.towelsCount,
+  throwsCount = __locals.throwsCount,
+  robesCount = __locals.robesCount,
+  wallArtCount = __locals.wallArtCount,
+  vasesCount = __locals.vasesCount,
+  bowlsTraysCount = __locals.bowlsTraysCount,
+  booksObjectsCount = __locals.booksObjectsCount,
+  accessoriesCount = __locals.accessoriesCount,
+  sofasCount = __locals.sofasCount,
+  armchairsCount = __locals.armchairsCount,
+  coffeeTablesCount = __locals.coffeeTablesCount,
+  sideboardsCount = __locals.sideboardsCount,
+  bookshelvesCount = __locals.bookshelvesCount,
+  pagination = __locals.pagination,
+  filters = __locals.filters;
     ; __append("<header class=\"admin-header\">\r\n    <div class=\"header-left\">\r\n        <button class=\"sidebar-toggle\" id=\"sidebarToggle\">\r\n            <i class=\"fas fa-bars\"></i>\r\n        </button>\r\n        <a href=\"/admin\" class=\"logo\">UZYHOMES Admin</a>\r\n    </div>\r\n    <div class=\"header-right\">\r\n        <div class=\"user-menu dropdown\">\r\n            <button class=\"btn\" data-bs-toggle=\"dropdown\">\r\n                <i class=\"fas fa-user-circle\"></i> \r\n                ")
     ;  if (user) { 
     ; __append("\r\n                    ")

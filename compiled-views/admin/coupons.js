@@ -61,7 +61,25 @@ user = __locals.user,
   stats = __locals.stats,
   admin = __locals.admin,
   filename = __locals.filename,
-  path = __locals.path;
+  path = __locals.path,
+  sheetsCount = __locals.sheetsCount,
+  duvetCount = __locals.duvetCount,
+  pillowsCount = __locals.pillowsCount,
+  towelsCount = __locals.towelsCount,
+  throwsCount = __locals.throwsCount,
+  robesCount = __locals.robesCount,
+  wallArtCount = __locals.wallArtCount,
+  vasesCount = __locals.vasesCount,
+  bowlsTraysCount = __locals.bowlsTraysCount,
+  booksObjectsCount = __locals.booksObjectsCount,
+  accessoriesCount = __locals.accessoriesCount,
+  sofasCount = __locals.sofasCount,
+  armchairsCount = __locals.armchairsCount,
+  coffeeTablesCount = __locals.coffeeTablesCount,
+  sideboardsCount = __locals.sideboardsCount,
+  bookshelvesCount = __locals.bookshelvesCount,
+  pagination = __locals.pagination,
+  filters = __locals.filters;
     ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Coupons — UZYHOMES Admin</title>\n  <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css\">\n  <link rel=\"stylesheet\" href=\"/css/admin.css\">\n</head>\n<body data-page=\"coupons\">\n\n<!-- FIXED: Pass both currentPage and user to sidebar -->\n")
     ; __append( include('./partials/sidebar', { currentPage: 'coupons', user: user }) )
     ; __append("\n\n<div class=\"admin-main\">\n  <!-- FIXED: Pass user to header instead of admin -->\n  ")

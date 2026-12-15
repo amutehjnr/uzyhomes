@@ -61,7 +61,25 @@ user = __locals.user,
   stats = __locals.stats,
   admin = __locals.admin,
   filename = __locals.filename,
-  path = __locals.path;
+  path = __locals.path,
+  sheetsCount = __locals.sheetsCount,
+  duvetCount = __locals.duvetCount,
+  pillowsCount = __locals.pillowsCount,
+  towelsCount = __locals.towelsCount,
+  throwsCount = __locals.throwsCount,
+  robesCount = __locals.robesCount,
+  wallArtCount = __locals.wallArtCount,
+  vasesCount = __locals.vasesCount,
+  bowlsTraysCount = __locals.bowlsTraysCount,
+  booksObjectsCount = __locals.booksObjectsCount,
+  accessoriesCount = __locals.accessoriesCount,
+  sofasCount = __locals.sofasCount,
+  armchairsCount = __locals.armchairsCount,
+  coffeeTablesCount = __locals.coffeeTablesCount,
+  sideboardsCount = __locals.sideboardsCount,
+  bookshelvesCount = __locals.bookshelvesCount,
+  pagination = __locals.pagination,
+  filters = __locals.filters;
     ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <title>")
     ; __append(escapeFn( title ))
     ; __append(" — UZYHOMES Admin</title>\r\n    \r\n    <!-- Bootstrap 5 -->\r\n    <link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css\" rel=\"stylesheet\">\r\n    \r\n    <!-- Font Awesome -->\r\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css\">\r\n    \r\n    <!-- Quill Editor for rich text -->\r\n    <link href=\"https://cdn.quilljs.com/1.3.6/quill.snow.css\" rel=\"stylesheet\">\r\n    \r\n    <!-- Custom Admin CSS -->\r\n    <link rel=\"stylesheet\" href=\"/css/admin.css\">\r\n    \r\n    <style>\r\n        .post-editor {\r\n            background: white;\r\n            border-radius: 8px;\r\n            padding: 2rem;\r\n            box-shadow: 0 2px 10px rgba(0,0,0,0.05);\r\n            margin-bottom: 1.5rem;\r\n            border: 1px solid #E8E4DD;\r\n        }\r\n        \r\n        .form-label {\r\n            font-weight: 500;\r\n            color: #2D2D2D;\r\n            margin-bottom: 0.5rem;\r\n        }\r\n        \r\n        .required::after {\r\n            content: '*';\r\n            color: #dc3545;\r\n            margin-left: 4px;\r\n        }\r\n        \r\n        #editor {\r\n            height: 400px;\r\n            margin-bottom: 1rem;\r\n        }\r\n        \r\n        .image-preview {\r\n            width: 200px;\r\n            height: 150px;\r\n            object-fit: cover;\r\n            border-radius: 4px;\r\n            border: 1px solid #E8E4DD;\r\n            margin-top: 1rem;\r\n            display: block;\r\n        }\r\n        \r\n        .slug-preview {\r\n            background: #f8f9fa;\r\n            padding: 0.75rem 1rem;\r\n            border-radius: 4px;\r\n            font-size: 0.9rem;\r\n            color: #777;\r\n            border: 1px solid #E8E4DD;\r\n        }\r\n        \r\n        .meta-field {\r\n            background: #f8f9fa;\r\n            padding: 1.5rem;\r\n            border-radius: 4px;\r\n            margin-bottom: 1rem;\r\n            border: 1px solid #E8E4DD;\r\n        }\r\n        \r\n        .char-count {\r\n            font-size: 0.8rem;\r\n            color: #777;\r\n            text-align: right;\r\n            margin-top: 0.25rem;\r\n        }\r\n        \r\n        .char-count.warning {\r\n            color: #ffc107;\r\n        }\r\n        \r\n        .char-count.danger {\r\n            color: #dc3545;\r\n        }\r\n        \r\n        .form-switch {\r\n            padding-left: 2.5rem;\r\n        }\r\n        \r\n        .form-switch .form-check-input {\r\n            width: 2.5rem;\r\n            margin-left: -2.5rem;\r\n        }\r\n        \r\n        .btn-primary {\r\n            background: #2D2D2D;\r\n            border-color: #2D2D2D;\r\n        }\r\n        \r\n        .btn-primary:hover {\r\n            background: #1a1a1a;\r\n            border-color: #1a1a1a;\r\n        }\r\n        \r\n        .btn-outline-secondary {\r\n            border-color: #E8E4DD;\r\n            color: #777;\r\n        }\r\n        \r\n        .btn-outline-secondary:hover {\r\n            background: #2D2D2D;\r\n            border-color: #2D2D2D;\r\n            color: white;\r\n        }\r\n        \r\n        .breadcrumb {\r\n            background: transparent;\r\n            padding: 0;\r\n            margin: 0;\r\n        }\r\n        \r\n        .breadcrumb-item a {\r\n            color: #A68A6F;\r\n            text-decoration: none;\r\n        }\r\n        \r\n        .breadcrumb-item.active {\r\n            color: #777;\r\n        }\r\n        \r\n        hr {\r\n            border-color: #E8E4DD;\r\n            margin: 1.5rem 0;\r\n        }\r\n    </style>\r\n</head>\r\n<body class=\"admin-panel\" data-page=\"blog-edit\">\r\n    ")
