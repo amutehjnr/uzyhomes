@@ -4,11 +4,8 @@
   "description": "Production backend for UZYHOMES - Quiet luxury bedding, interiors, and décor with Paystack payments",
   "main": "server.js",
   "scripts": {
-    "precompile:ejs": "node precompile-ejs.js",
-    "build": "node precompile-ejs.js",
-    "deploy": "node precompile-ejs.js && wrangler deploy",
     "start": "node server.js",
-    "dev": "node precompile-ejs.js && nodemon server.js",
+    "dev": "nodemon server.js",
     "test": "jest --detectOpenHandles",
     "test:watch": "jest --watch",
     "lint": "eslint .",
