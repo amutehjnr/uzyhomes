@@ -338,18 +338,13 @@ app.use(globalErrorHandler);
 // module.exports = app;
 
 if (require.main === module) {
-  const server = app.listen(PORT, '0.0.0.0', () => {
-    logger.info(`Server running on port ${PORT}`);
-  });
+  const connectDB = require('./config/database');
+  const PORT = process.env.PORT || 3000;
 
-  process.on('unhandledRejection', (error) => {
-    logger.error(`Unhandled Rejection: ${error.message}`);
-    server.close(() => process.exit(1));
-  });
-
-  process.on('uncaughtException', (error) => {
-    logger.error(`Uncaught Exception: ${error.message}`);
-    process.exit(1);
+  connectDB().then(() => {
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
   });
 }
 
