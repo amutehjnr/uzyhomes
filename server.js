@@ -11,7 +11,7 @@ const session = require('express-session');
 const cookieParser = require('cookie-parser');
 require('dotenv').config();
 const flash = require('connect-flash');
-const MongoStore = require('connect-mongo');
+const { MongoStore } = require('connect-mongo');
 
 const connectDB = require('./config/database');
 
